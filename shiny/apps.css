@@ -365,7 +365,7 @@ div:has(> a[href="#cookie-settings"]):not(.analytics-footer) {
   }
 }
 
-/* touch screens: slider handles big enough to catch with a finger, still centred on the bar (whose
+/* touch screens: slider handles big enough to catch with a finger, still centered on the bar (whose
    middle is 29px from the top of the slider); ion.rangeSlider measures the handle when it starts,
    after this file is loaded, so it places the larger handle correctly */
 @media (pointer: coarse) {
