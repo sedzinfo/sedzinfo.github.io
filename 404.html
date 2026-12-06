@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · sedzinfo</title>
   <!-- GitHub Pages serves this page at any missing address, so every link here is absolute -->
+  <!-- snp was renamed rsnp: an old address of its site goes to the same page of the new one -->
+  <script>
+    if (/^\/snp(\/|$)/.test(location.pathname)) {
+      location.replace("/rsnp" + location.pathname.slice(4) + location.search + location.hash);
+    }
+  </script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -33,7 +39,7 @@
       <div class="list-group mb-4">
         <a class="list-group-item list-group-item-action" href="/vignettes/"><strong>vignettes</strong> <span class="text-muted">· tutorials and worked examples in R</span></a>
         <a class="list-group-item list-group-item-action" href="/rwf/"><strong>rwf</strong> <span class="text-muted">· R package for statistical reporting and visualisation</span></a>
-        <a class="list-group-item list-group-item-action" href="/snp/"><strong>snp</strong> <span class="text-muted">· plot the standard normal distribution</span></a>
+        <a class="list-group-item list-group-item-action" href="/rsnp/"><strong>rsnp</strong> <span class="text-muted">· plot the standard normal distribution</span></a>
         <a class="list-group-item list-group-item-action" href="/#apps"><strong>Apps</strong> <span class="text-muted">· Shiny apps on psychometrics, open data, time series and sensors</span></a>
         <a class="list-group-item list-group-item-action" href="/#dashboards"><strong>Live dashboards</strong> <span class="text-muted">· sensor readings streaming into Grafana</span></a>
       </div>
