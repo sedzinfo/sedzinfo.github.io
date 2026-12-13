@@ -16,7 +16,45 @@
    The selectors are plain ones, without :is() or :where(), which browsers older than 2021 (still on some
    phones) do not know: they would drop the whole rule. :has() is used only where such a browser loses
    little (the space above the footer, the tap targets of the Bootstrap 5 footers).
-   plotly and DT write their colors inline, which only !important overrides. */
+   plotly and DT write their colors inline, which only !important overrides.
+   The colors of dark mode have names, in the first section; the apps' own stylesheets use them too. */
+
+
+/* ------------------------------------------------------------------------------------------------
+   The colors of dark mode, by name, for every app. Use these names, here and in the stylesheets of
+   the apps, rather than new color codes: a color then changes in one place. The -rgb names are the
+   same color as three numbers, for Bootstrap's variables and rgba() */
+:root {
+  --sedz-bg-dark: #1e1e1e;                 /* the page, and a chart in full screen */
+  --sedz-bg-dark-rgb: 30, 30, 30;
+  --sedz-bg-alt-dark: #262626;             /* every other row of a table, the chart panels of golemenviro */
+  --sedz-bg-alt-dark-rgb: 38, 38, 38;
+  --sedz-panel-dark: #2b2b2b;              /* the navbar, inputs, wells, code, the buttons of charts */
+  --sedz-hover-dark: #3d4b5c;              /* the option of a dropdown or the chart button under the mouse */
+  --sedz-border-dark: #3a3a3a;             /* borders, and what sits on a panel: chosen items, slider bars */
+  --sedz-border-strong-dark: #555;         /* the borders of inputs and buttons */
+  --sedz-grid-dark: #444;                  /* the grid of the charts, the rail of their sliders */
+  --sedz-text-dark: #ddd;                  /* text, and the black lines of charts */
+  --sedz-text-muted-dark: #ccc;            /* the tabs of the navbar, the labels of sliders and tables */
+  --sedz-text-strong-dark: #fff;           /* the open tab, the tab under the mouse, typed text */
+  --sedz-accent-dark: #fabe76;             /* links: golemcrypto's orange (#F7931A), lighter, as Bootstrap
+                                              makes it for dark mode */
+  --sedz-accent-dark-rgb: 250, 190, 118;
+  --sedz-accent-hover-dark: #fbcb91;       /* a link under the mouse */
+  --sedz-accent-hover-dark-rgb: 251, 203, 145;
+}
+
+
+/* ------------------------------------------------------------------------------------------------
+   Links in dark mode, in every app: --sedz-accent-dark. Bootstrap 5 colors links from these
+   variables, which it sets to a lighter shade of the app's main color (bs_theme(primary = ) in its
+   R code), and so to another color in each app. The Bootstrap 3 apps: with their page, below */
+[data-bs-theme="dark"] {
+  --bs-link-color: var(--sedz-accent-dark);
+  --bs-link-color-rgb: var(--sedz-accent-dark-rgb);
+  --bs-link-hover-color: var(--sedz-accent-hover-dark);
+  --bs-link-hover-color-rgb: var(--sedz-accent-hover-dark-rgb);
+}
 
 
 /* ------------------------------------------------------------------------------------------------
@@ -53,7 +91,7 @@ html.dark-mode .js-plotly-plot .modebar-btn.active .icon path,
    text of dark mode cannot be read on: the hover color of the dropdowns instead (Bootstrap 3), or the
    active color of the range buttons of golemcrypto and golemstockindices (Bootstrap 5) */
 html.dark-mode .js-plotly-plot .updatemenu-item-rect[style*="fill: rgb(244, 250, 255)"] {
-  fill: #3d4b5c !important;
+  fill: var(--sedz-hover-dark) !important;
 }
 [data-bs-theme="dark"]:not(.dark-mode) .js-plotly-plot .updatemenu-item-rect[style*="fill: rgb(244, 250, 255)"] {
   fill: #6c757d !important;
@@ -76,26 +114,26 @@ html.dark-mode .js-plotly-plot .geo .bg rect {
 html.dark-mode .js-plotly-plot .main-svg text:not(.hoverlayer *):not(.annotation-text),
 html.dark-mode .js-plotly-plot .main-svg text.annotation-text[style*="fill: rgb(0, 0, 0)"],
 html.dark-mode .js-plotly-plot .main-svg text.annotation-text[style*="fill: rgb(68, 68, 68)"] {
-  fill: #ddd !important;
+  fill: var(--sedz-text-dark) !important;
 }
 /* a dark grid and light axes at zero, as in light mode the grid is pale and the axes at zero dark */
 html.dark-mode .js-plotly-plot .gridlayer path {
-  stroke: #444 !important;
+  stroke: var(--sedz-grid-dark) !important;
 }
 html.dark-mode .js-plotly-plot .zerolinelayer path {
   stroke: #aaa !important;
 }
 /* the buttons and the slider of the animations */
 html.dark-mode .js-plotly-plot .updatemenu-item-rect {
-  fill: #2b2b2b !important;
-  stroke: #555 !important;
+  fill: var(--sedz-panel-dark) !important;
+  stroke: var(--sedz-border-strong-dark) !important;
 }
 html.dark-mode .js-plotly-plot .slider-rail-rect {
-  fill: #444 !important;
+  fill: var(--sedz-grid-dark) !important;
 }
 /* maps */
 html.dark-mode .js-plotly-plot .geo .land {
-  fill: #2b2b2b !important;
+  fill: var(--sedz-panel-dark) !important;
 }
 html.dark-mode .js-plotly-plot .geo .coastlines path {
   stroke: #888 !important;
@@ -107,92 +145,96 @@ html.dark-mode .js-plotly-plot .geo .coastlines path {
    Bootstrap 5 has a dark mode of its own */
 html.dark-mode:not([data-bs-theme]) {
   color-scheme: dark;
-  --chart-bg-rgb: 30, 30, 30;   /* the page, for plotly's toolbar */
+  --chart-bg-rgb: var(--sedz-bg-dark-rgb);   /* the page, for plotly's toolbar */
 }
 html.dark-mode:not([data-bs-theme]) body {
-  background-color: #1e1e1e;
-  color: #ddd;
+  background-color: var(--sedz-bg-dark);
+  color: var(--sedz-text-dark);
 }
 html.dark-mode:not([data-bs-theme]) a {
-  color: #6ea8fe;
+  color: var(--sedz-accent-dark);
+}
+html.dark-mode:not([data-bs-theme]) a:hover,
+html.dark-mode:not([data-bs-theme]) a:focus {
+  color: var(--sedz-accent-hover-dark);
 }
 
 /* the navbar, its menu button on phones and the line above the open menu */
 html.dark-mode:not([data-bs-theme]) .navbar-default {
-  background-color: #2b2b2b;
-  border-color: #3a3a3a;
+  background-color: var(--sedz-panel-dark);
+  border-color: var(--sedz-border-dark);
 }
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-brand,
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-nav > li > a {
-  color: #ccc;
+  color: var(--sedz-text-muted-dark);
 }
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-brand:hover,
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-nav > li > a:hover {
-  color: #fff;
+  color: var(--sedz-text-strong-dark);
 }
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-nav > .active > a,
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-nav > .active > a:hover,
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-nav > .active > a:focus {
-  background-color: #1e1e1e;
-  color: #fff;
+  background-color: var(--sedz-bg-dark);
+  color: var(--sedz-text-strong-dark);
 }
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-toggle {
-  border-color: #555;
+  border-color: var(--sedz-border-strong-dark);
 }
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-toggle:hover,
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-toggle:focus {
-  background-color: #3a3a3a;
+  background-color: var(--sedz-border-dark);
 }
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-toggle .icon-bar {
-  background-color: #ccc;
+  background-color: var(--sedz-text-muted-dark);
 }
 html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-collapse {
-  border-color: #3a3a3a;
+  border-color: var(--sedz-border-dark);
 }
 
 /* tabs inside a tab (the Increased / Decreased tabs of golemworldbank's Change (%)) */
 html.dark-mode:not([data-bs-theme]) .nav-tabs {
-  border-bottom-color: #3a3a3a;
+  border-bottom-color: var(--sedz-border-dark);
 }
 html.dark-mode:not([data-bs-theme]) .nav-tabs > li.active > a,
 html.dark-mode:not([data-bs-theme]) .nav-tabs > li.active > a:hover,
 html.dark-mode:not([data-bs-theme]) .nav-tabs > li.active > a:focus {
-  background-color: #2b2b2b;
-  color: #fff;
-  border-color: #3a3a3a #3a3a3a transparent;
+  background-color: var(--sedz-panel-dark);
+  color: var(--sedz-text-strong-dark);
+  border-color: var(--sedz-border-dark) var(--sedz-border-dark) transparent;
 }
 html.dark-mode:not([data-bs-theme]) .nav-tabs > li > a:hover {
-  background-color: #2b2b2b;
-  border-color: #3a3a3a;
+  background-color: var(--sedz-panel-dark);
+  border-color: var(--sedz-border-dark);
 }
 
 /* the panels and inputs */
 html.dark-mode:not([data-bs-theme]) .well {
-  background-color: #2b2b2b;
-  border-color: #3a3a3a;
+  background-color: var(--sedz-panel-dark);
+  border-color: var(--sedz-border-dark);
 }
 html.dark-mode:not([data-bs-theme]) .form-control,
 html.dark-mode:not([data-bs-theme]) .selectize-input,
 html.dark-mode:not([data-bs-theme]) .selectize-input.full,
 html.dark-mode:not([data-bs-theme]) .selectize-dropdown {
-  background: #2b2b2b;
-  color: #ddd;
-  border-color: #555;
+  background: var(--sedz-panel-dark);
+  color: var(--sedz-text-dark);
+  border-color: var(--sedz-border-strong-dark);
   box-shadow: none;
 }
 /* while open, selectize turns the box white (.input-active, .focus): keep it dark */
 html.dark-mode:not([data-bs-theme]) .selectize-control .selectize-input.focus,
 html.dark-mode:not([data-bs-theme]) .selectize-control .selectize-input.input-active,
 html.dark-mode:not([data-bs-theme]) .selectize-control.single .selectize-input.input-active {
-  background: #2b2b2b !important;
+  background: var(--sedz-panel-dark) !important;
   border-color: #777;
 }
 /* the text typed into a dropdown: selectize's own, more specific rules would keep it dark gray */
 html.dark-mode:not([data-bs-theme]) .selectize-control .selectize-input input,
 html.dark-mode:not([data-bs-theme]) .selectize-control .selectize-input input:focus {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff;   /* Chrome and Safari draw the typed text with this */
-  caret-color: #fff;               /* the blinking cursor */
+  color: var(--sedz-text-strong-dark) !important;
+  -webkit-text-fill-color: var(--sedz-text-strong-dark);   /* Chrome and Safari draw the typed text with this */
+  caret-color: var(--sedz-text-strong-dark);               /* the blinking cursor */
 }
 html.dark-mode:not([data-bs-theme]) .selectize-control .selectize-input input::placeholder {
   color: #999 !important;
@@ -200,30 +242,30 @@ html.dark-mode:not([data-bs-theme]) .selectize-control .selectize-input input::p
 }
 html.dark-mode:not([data-bs-theme]) .selectize-dropdown .option,
 html.dark-mode:not([data-bs-theme]) .selectize-dropdown .optgroup-header {
-  color: #ddd;
+  color: var(--sedz-text-dark);
 }
 /* the letters that match what was typed */
 html.dark-mode:not([data-bs-theme]) .selectize-dropdown .highlight {
   background: rgba(255, 213, 79, 0.35);
-  color: #fff;
+  color: var(--sedz-text-strong-dark);
 }
 html.dark-mode:not([data-bs-theme]) .selectize-dropdown .active {
-  background-color: #3d4b5c;
-  color: #fff;
+  background-color: var(--sedz-hover-dark);
+  color: var(--sedz-text-strong-dark);
 }
 html.dark-mode:not([data-bs-theme]) .selectize-control.multi .selectize-input > div {
-  background: #3a3a3a;
-  color: #ddd;
+  background: var(--sedz-border-dark);
+  color: var(--sedz-text-dark);
 }
 html.dark-mode:not([data-bs-theme]) .irs--shiny .irs-line {
-  background: #3a3a3a;
-  border-color: #555;
+  background: var(--sedz-border-dark);
+  border-color: var(--sedz-border-strong-dark);
 }
 html.dark-mode:not([data-bs-theme]) .irs--shiny .irs-min,
 html.dark-mode:not([data-bs-theme]) .irs--shiny .irs-max,
 html.dark-mode:not([data-bs-theme]) .irs--shiny .irs-grid-text {
-  background: #3a3a3a;
-  color: #ccc;
+  background: var(--sedz-border-dark);
+  color: var(--sedz-text-muted-dark);
 }
 
 /* DT tables */
@@ -231,46 +273,46 @@ html.dark-mode:not([data-bs-theme]) table.dataTable tbody tr,
 html.dark-mode:not([data-bs-theme]) table.dataTable.display tbody tr.odd,
 html.dark-mode:not([data-bs-theme]) table.dataTable.display tbody tr.even,
 html.dark-mode:not([data-bs-theme]) table.dataTable tbody td {
-  background-color: #1e1e1e !important;
-  color: #ddd;
+  background-color: var(--sedz-bg-dark) !important;
+  color: var(--sedz-text-dark);
 }
 html.dark-mode:not([data-bs-theme]) table.dataTable.stripe tbody tr.odd,
 html.dark-mode:not([data-bs-theme]) table.dataTable.display tbody tr.odd td {
-  background-color: #262626 !important;
+  background-color: var(--sedz-bg-alt-dark) !important;
 }
 html.dark-mode:not([data-bs-theme]) table.dataTable thead th {
-  color: #ddd;
+  color: var(--sedz-text-dark);
 }
 html.dark-mode:not([data-bs-theme]) table.dataTable thead th,
 html.dark-mode:not([data-bs-theme]) table.dataTable tbody td {
-  border-color: #3a3a3a !important;
+  border-color: var(--sedz-border-dark) !important;
 }
 html.dark-mode:not([data-bs-theme]) .dataTables_wrapper .dataTables_filter,
 html.dark-mode:not([data-bs-theme]) .dataTables_wrapper .dataTables_info,
 html.dark-mode:not([data-bs-theme]) .dataTables_wrapper .dataTables_length,
 html.dark-mode:not([data-bs-theme]) .dataTables_wrapper .dataTables_paginate .paginate_button {
-  color: #ccc !important;
+  color: var(--sedz-text-muted-dark) !important;
 }
 html.dark-mode:not([data-bs-theme]) .dataTables_wrapper input,
 html.dark-mode:not([data-bs-theme]) .dataTables_wrapper select {
-  background-color: #2b2b2b;
-  color: #ddd;
-  border: 1px solid #555;
+  background-color: var(--sedz-panel-dark);
+  color: var(--sedz-text-dark);
+  border: 1px solid var(--sedz-border-strong-dark);
 }
 
 /* the About tab */
 html.dark-mode:not([data-bs-theme]) .about th,
 html.dark-mode:not([data-bs-theme]) .about td {
-  border-color: #3a3a3a;
+  border-color: var(--sedz-border-dark);
 }
 html.dark-mode:not([data-bs-theme]) .about code {
-  background-color: #2b2b2b;
+  background-color: var(--sedz-panel-dark);
   color: #f0a0b0;
 }
 html.dark-mode:not([data-bs-theme]) .about pre {
-  background-color: #2b2b2b;
-  border-color: #3a3a3a;
-  color: #ddd;
+  background-color: var(--sedz-panel-dark);
+  border-color: var(--sedz-border-dark);
+  color: var(--sedz-text-dark);
 }
 html.dark-mode:not([data-bs-theme]) .about pre code {
   background-color: transparent;
