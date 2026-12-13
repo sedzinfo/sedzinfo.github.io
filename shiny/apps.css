@@ -17,14 +17,19 @@
    phones) do not know: they would drop the whole rule. :has() is used only where such a browser loses
    little (the space above the footer, the tap targets of the Bootstrap 5 footers).
    plotly and DT write their colors inline, which only !important overrides.
-   The colors of dark mode have names, in the first section; the apps' own stylesheets use them too. */
+   The colors have names, in the first section; the apps' own stylesheets use them too. */
 
 
 /* ------------------------------------------------------------------------------------------------
-   The colors of dark mode, by name, for every app. Use these names, here and in the stylesheets of
-   the apps, rather than new color codes: a color then changes in one place. The -rgb names are the
-   same color as three numbers, for Bootstrap's variables and rgba() */
+   The colors by name, for every app: those of dark mode end in -dark, the links of light mode in
+   -light. Use these names, here and in the stylesheets of the apps, rather than new color codes: a
+   color then changes in one place. The -rgb names are the same color as three numbers, for
+   Bootstrap's variables and rgba() */
 :root {
+  --sedz-accent-light: #b45309;            /* links in light mode: a dark orange, readable on white */
+  --sedz-accent-light-rgb: 180, 83, 9;
+  --sedz-accent-hover-light: #904207;      /* a link under the mouse, in light mode */
+  --sedz-accent-hover-light-rgb: 144, 66, 7;
   --sedz-bg-dark: #1e1e1e;                 /* the page, and a chart in full screen */
   --sedz-bg-dark-rgb: 30, 30, 30;
   --sedz-bg-alt-dark: #262626;             /* every other row of a table, the chart panels of golemenviro */
@@ -46,14 +51,30 @@
 
 
 /* ------------------------------------------------------------------------------------------------
-   Links in dark mode, in every app: --sedz-accent-dark. Bootstrap 5 colors links from these
-   variables, which it sets to a lighter shade of the app's main color (bs_theme(primary = ) in its
-   R code), and so to another color in each app. The Bootstrap 3 apps: with their page, below */
+   Links, in every app: --sedz-accent-light in light mode, --sedz-accent-dark in dark mode.
+   Bootstrap 5 colors links from these variables, which it sets to the app's main color
+   (bs_theme(primary = ) in its R code), lighter in dark mode, and so to another color in each app.
+   The page matches both of its rules in dark mode, so the dark one comes second. Bootstrap 3 colors
+   links itself: its light mode here, its dark mode with its page, below */
+:root,
+[data-bs-theme="light"] {
+  --bs-link-color: var(--sedz-accent-light);
+  --bs-link-color-rgb: var(--sedz-accent-light-rgb);
+  --bs-link-hover-color: var(--sedz-accent-hover-light);
+  --bs-link-hover-color-rgb: var(--sedz-accent-hover-light-rgb);
+}
 [data-bs-theme="dark"] {
   --bs-link-color: var(--sedz-accent-dark);
   --bs-link-color-rgb: var(--sedz-accent-dark-rgb);
   --bs-link-hover-color: var(--sedz-accent-hover-dark);
   --bs-link-hover-color-rgb: var(--sedz-accent-hover-dark-rgb);
+}
+html:not([data-bs-theme]) a {
+  color: var(--sedz-accent-light);
+}
+html:not([data-bs-theme]) a:hover,
+html:not([data-bs-theme]) a:focus {
+  color: var(--sedz-accent-hover-light);
 }
 
 

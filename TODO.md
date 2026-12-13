@@ -7,3 +7,12 @@
   `mod_about_server()` and the like). Search engines may see them as thin or as soft 404s.
   Leave them out of the sitemaps (`build_sitemap.py`) or mark them `noindex`, or keep them.
   Check Search Console, Pages, before you decide.
+
+## Sites
+
+- **Links hard to read**: the home page, the 14 pkgdown sites and the 4 Quarto sites use
+  Bootswatch flatly, whose links are green (#18bc9c): a contrast of 2.4:1 on white, where text
+  needs 4.5:1. The Shiny apps use #b45309 (5.0:1) in light mode (`shiny/apps.css`).
+- **No shared stylesheet for the pkgdown sites**: each keeps a copy of `pkgdown/extra.css`. 11 are
+  the same; golemcrypto and rwf add rules (wide DT tables, wide tables), and golemworldbank's
+  copy lacks the phone rules for wide math and SVGs that the others have.
