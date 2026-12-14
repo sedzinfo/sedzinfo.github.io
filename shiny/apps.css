@@ -3,16 +3,19 @@
    each app loads it after the stylesheets of Bootstrap and of its inputs, and before its own (shared_css()
    in its R code), which keep what is the app's own and can override anything here. A change here
    reaches every app without deploying them (browsers may keep the old file up to 10 minutes): check
-   it in a Bootstrap 3 app (golemworldbank) and a Bootstrap 5 one (golemcrypto), in light and dark mode.
+   it in a Bootstrap 5 app (golemcrypto) and, while it is on Bootstrap 3, the copy of golemeurostat on
+   shinyapps.io, in light and dark mode.
 
    The apps are of three kinds, and each rule says which it is for:
    - Bootstrap 5 with bslib's light/dark switch (golemcat, golemcrypto, golemstockindices): dark mode is
      [data-bs-theme="dark"] on <html>; Bootstrap styles the page, and the charts get their colors in R;
-   - Bootstrap 5 with dark_mode.js (golemirt): html.dark-mode, with data-bs-theme="dark" too; Bootstrap
-     styles the page, and this file the charts;
-   - Bootstrap 3 with dark_mode.js (golemenviro, golemeurostat, golemworldbank): html.dark-mode only,
+   - Bootstrap 5 with dark_mode.js (golemenviro, golemeurostat, golemirt, golemworldbank): html.dark-mode,
+     with data-bs-theme="dark" too; Bootstrap styles the page, and this file the charts;
+   - Bootstrap 3 with dark_mode.js: html.dark-mode only,
      selected below as html.dark-mode:not([data-bs-theme]); this file styles the page and the charts.
-     Bootstrap 3 makes 1rem 10px, so the rules that reach these apps use px and em.
+     Bootstrap 3 makes 1rem 10px, so the rules that reach these apps use px and em. No app's code is on
+     Bootstrap 3 since 2026-12-14, when golemeurostat and golemworldbank moved to Bootstrap 5: these
+     rules are kept for their copies on shinyapps.io until they are deployed again.
    The selectors are plain ones, without :is() or :where(), which browsers older than 2021 (still on some
    phones) do not know: they would drop the whole rule. :has() is used only where such a browser loses
    little (the space above the footer, the tap targets of the Bootstrap 5 footers).
@@ -109,8 +112,9 @@ html.dark-mode .js-plotly-plot .modebar-btn.active .icon path,
 
 /* the buttons of plotly's updatemenus (Play / Pause / Stop, Linear / Log): plotly paints the one under
    the mouse, and the active one, a fixed light color (#F4FAFF) that has no setting, and that the light
-   text of dark mode cannot be read on: the hover color of the dropdowns instead (Bootstrap 3), or the
-   active color of the range buttons of golemcrypto and golemstockindices (Bootstrap 5) */
+   text of dark mode cannot be read on: the hover color of the dropdowns instead (the apps with
+   dark_mode.js), or the active color of the range buttons of golemcrypto and golemstockindices
+   (bslib's light/dark switch) */
 html.dark-mode .js-plotly-plot .updatemenu-item-rect[style*="fill: rgb(244, 250, 255)"] {
   fill: var(--sedz-hover-dark) !important;
 }
@@ -120,7 +124,7 @@ html.dark-mode .js-plotly-plot .updatemenu-item-rect[style*="fill: rgb(244, 250,
 
 
 /* ------------------------------------------------------------------------------------------------
-   The charts in dark mode, where CSS colors them (golemirt and the Bootstrap 3 apps) */
+   The charts in dark mode, where CSS colors them (the apps with dark_mode.js) */
 html.dark-mode .js-plotly-plot .main-svg {
   background: transparent !important;
 }
@@ -162,7 +166,8 @@ html.dark-mode .js-plotly-plot .geo .coastlines path {
 
 
 /* ------------------------------------------------------------------------------------------------
-   The page in dark mode, Bootstrap 3 apps (golemenviro, golemeurostat, golemworldbank);
+   The page in dark mode, Bootstrap 3 (the copies of golemeurostat and golemworldbank on shinyapps.io,
+   until they are deployed again);
    Bootstrap 5 has a dark mode of its own */
 html.dark-mode:not([data-bs-theme]) {
   color-scheme: dark;
@@ -213,7 +218,8 @@ html.dark-mode:not([data-bs-theme]) .navbar-default .navbar-collapse {
   border-color: var(--sedz-border-dark);
 }
 
-/* tabs inside a tab (the Increased / Decreased tabs of golemworldbank's Change (%)) */
+/* tabs inside a tab (the Increased / Decreased tabs of the Change (%) tab of golemeurostat and
+   golemworldbank) */
 html.dark-mode:not([data-bs-theme]) .nav-tabs {
   border-bottom-color: var(--sedz-border-dark);
 }
@@ -391,7 +397,8 @@ html.dark-mode:not([data-bs-theme]) .about pre code {
 }
 
 /* the footer with the Cookie settings and Privacy links (analytics_footer()): in the Bootstrap 5
-   apps, more space above it moves it lower (the Bootstrap 3 ones place it themselves) */
+   apps, more space above it moves it lower (golemenviro, golemeurostat and golemworldbank, whose
+   footer has the class analytics-footer, place it themselves) */
 div:has(> a[href="#cookie-settings"]):not(.analytics-footer) {
   margin-top: 2rem;
 }
@@ -399,8 +406,9 @@ div:has(> a[href="#cookie-settings"]):not(.analytics-footer) {
 /* phones and other touch screens: tap targets big enough for a finger (a desktop with a mouse is
    not affected) */
 @media (max-width: 767.98px), (hover: none) and (pointer: coarse) {
-  /* the Cookie settings and Privacy links, about 40px high: the footer of the Bootstrap 3 apps by its
-     class, and the others by their link, in two rules, as a browser without :has() drops a whole rule */
+  /* the Cookie settings and Privacy links, about 40px high: the footer of golemenviro, golemeurostat
+     and golemworldbank by its class, and the others by their link, in two rules, as a browser
+     without :has() drops a whole rule */
   .analytics-footer > a {
     display: inline-block;
     padding: 10px 6px;

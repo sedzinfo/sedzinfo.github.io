@@ -16,3 +16,14 @@
 - **No shared stylesheet for the pkgdown sites**: each keeps a copy of `pkgdown/extra.css`. 11 are
   the same; golemcrypto and rwf add rules (wide DT tables, wide tables), and golemworldbank's
   copy lacks the phone rules for wide math and SVGs that the others have.
+
+## Shiny apps
+
+- **Bootstrap 3 rules of the shared files**: since 2026-12-14 the code of every app is on
+  Bootstrap 5 (golemeurostat and golemworldbank were the last), but their copies on shinyapps.io
+  serve Bootstrap 3 until they are deployed again. Push this site before deploying them: their
+  Bootstrap 5 pages need the new `shiny/layout.css`. Once both are deployed (their page source
+  shows `bootstrap-5`), these can go: `shiny/analytics.css`, the `html:not([data-bs-theme])` rules
+  of `shiny/layout.css`, the Bootstrap 3 branches of `shiny/layout.js` (`.in`,
+  `menu.collapse('hide')`), and the Bootstrap 3 rules of `shiny/apps.css`
+  (`html.dark-mode:not([data-bs-theme])`, `html:not([data-bs-theme])`).

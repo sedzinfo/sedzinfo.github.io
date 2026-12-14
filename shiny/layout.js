@@ -1,13 +1,20 @@
-// The phone layout of the Shiny apps whose tabs are charts under a navbar, on Bootstrap 3:
-// golemeurostat and golemworldbank. It is kept here only (https://sedzinfo.github.io/shiny/layout.js),
-// and each app loads it with layout.css (shared_layout() in its R code). A change here reaches both
-// apps without deploying them: check it in both, on a phone upright and sideways.
+// The phone layout of the Shiny apps whose tabs are charts under a navbar: golemeurostat and
+// golemworldbank, both on Bootstrap 5 since 2026-12-14 (their copies on shinyapps.io are on
+// Bootstrap 3 until they are deployed again, hence the Bootstrap 3 branches). It is kept here only
+// (https://sedzinfo.github.io/shiny/layout.js), and each app loads it with layout.css (shared_layout()
+// in its R code). A change here reaches both apps without deploying them: check it in both, on a
+// phone upright and sideways.
 
 // Phones: close the menu of the navbar toggle once a tab is chosen in it, so that the
-// tab is seen at once (Bootstrap 3 leaves the menu open over the top of the page).
+// tab is seen at once (Bootstrap leaves the menu open over the top of the page). Bootstrap 3 marks
+// the open menu with the class in, and closes it through jQuery; Bootstrap 5 marks it with show,
+// and closes it with its Collapse component (it has a global bootstrap object, Bootstrap 3 none).
 // On a desktop the menu is never collapsed, so this does nothing there.
-$(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-collapse.in a[data-bs-toggle="tab"]', function() {
-  $(this).closest('.navbar-collapse').collapse('hide');
+$(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-collapse.in a[data-bs-toggle="tab"], ' +
+                        '.navbar-collapse.show a[data-toggle="tab"], .navbar-collapse.show a[data-bs-toggle="tab"]', function() {
+  var menu = $(this).closest('.navbar-collapse');
+  if (window.bootstrap && window.bootstrap.Collapse) window.bootstrap.Collapse.getOrCreateInstance(menu[0]).hide();
+  else menu.collapse('hide');
 });
 
 // Phones: a layout of the charts that fits a phone. The charts are made for a desktop window

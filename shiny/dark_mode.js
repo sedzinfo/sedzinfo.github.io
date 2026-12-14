@@ -3,8 +3,10 @@
 // A moon/sun button at the right of the navbar switches the dark-mode class of <html>, which the
 // dark_mode.css of each app styles. The choice is remembered; without one, the setting of the system
 // is followed. Also:
-// - Bootstrap 5 (golemirt) restyles the page itself from data-bs-theme on <html>, and on the navbar,
-//   which sets its own; with Bootstrap 3 the attribute is left out.
+// - Bootstrap 5 (golemenviro, golemeurostat, golemirt, golemworldbank) restyles the page itself from
+//   data-bs-theme on <html>, and on the navbar, which sets its own; with Bootstrap 3 (the copies of
+//   golemeurostat and golemworldbank on shinyapps.io, until they are deployed again) the attribute
+//   is left out.
 // - The server is told (input$dark_mode), for the colors it draws itself, such as those of the
 //   heatmap of the Daily Pattern tab of golemenviro.
 // - The axes of 3D charts, which WebGL draws out of the reach of CSS, are recolored through plotly.

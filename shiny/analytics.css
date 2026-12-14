@@ -1,7 +1,9 @@
-/* The cookie banner of consent.js and the footer of the Shiny apps built on Bootstrap 3
-   (golemenviro, golemeurostat, golemworldbank), which load this file from https://sedzinfo.github.io/shiny/analytics.css
-   when they run with analytics = TRUE. The banner is styled with Bootstrap 5 classes, which
-   Bootstrap 3 lacks for the most part: give it the same look here. */
+/* The cookie banner of consent.js and the footer of the Shiny apps built on Bootstrap 3, which load
+   this file from https://sedzinfo.github.io/shiny/analytics.css when they run with analytics = TRUE.
+   No app's code loads it since 2026-12-14, when golemeurostat and golemworldbank moved to Bootstrap 5;
+   their copies on shinyapps.io do until they are deployed again, and then this file can go.
+   The banner is styled with Bootstrap 5 classes, which Bootstrap 3 lacks for the most part: give it
+   the same look here. */
 #analytics-choice {
   position: fixed;
   bottom: 0;

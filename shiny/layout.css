@@ -1,25 +1,30 @@
-/* The layout of the Shiny apps whose tabs are charts under a navbar, on Bootstrap 3: golemeurostat
-   and golemworldbank. It is kept here only (https://sedzinfo.github.io/shiny/layout.css): each app
-   loads it after apps.css, with layout.js, which lays out the charts on phones (shared_layout() in
-   its R code). A change here reaches both apps without deploying them (browsers may keep the old
+/* The layout of the Shiny apps whose tabs are charts under a navbar: golemeurostat and golemworldbank,
+   both on Bootstrap 5 since 2026-12-14. It is kept here only (https://sedzinfo.github.io/shiny/layout.css):
+   each app loads it after apps.css, with layout.js, which lays out the charts on phones (shared_layout()
+   in its R code). A change here reaches both apps without deploying them (browsers may keep the old
    file up to 10 minutes): check it in both, on a desktop and on a phone, upright and sideways.
 
-   On a desktop the navbar is compact, and each tab fills the window under it: the charts stretch to
-   the bottom of the window, and a tab that is longer than the window scrolls by itself, under a
-   navbar that stays in place. On a phone the whole page scrolls instead. */
+   On a desktop each tab fills the window under the navbar: the charts stretch to the bottom of the
+   window, and a tab that is longer than the window scrolls by itself, under a navbar that stays in
+   place. On a phone the whole page scrolls instead. The navbar is Bootstrap's own on Bootstrap 5;
+   on Bootstrap 3 it is made compact, with entries big enough for a finger on phones, which those of
+   Bootstrap 5 are already. The rules for Bootstrap 3 only start with html:not([data-bs-theme]):
+   dark_mode.js sets data-bs-theme on a Bootstrap 5 page, light or dark, before the page is drawn.
+   They are kept for the copies of both apps on shinyapps.io, on Bootstrap 3 until they are deployed
+   again; then they can go. */
 
 
 /* ------------------------------------------------------------------------------------------------
    Desktop */
 
-/* a compact navbar */
-.navbar-nav > li > a,
-.navbar-brand {
+/* Bootstrap 3: a compact navbar */
+html:not([data-bs-theme]) .navbar-nav > li > a,
+html:not([data-bs-theme]) .navbar-brand {
   padding-top: 4px;
   padding-bottom: 4px;
   height: 25px;
 }
-.navbar {
+html:not([data-bs-theme]) .navbar {
   min-height: 20px;
 }
 
@@ -50,14 +55,27 @@ body > .container-fluid {
   flex-direction: column;
   overflow: auto;
 }
-/* a Bootstrap row sticks out 15px on the right (margin-right: -15px), which would make the
-   scrolling tab scroll sideways */
+/* a Bootstrap row sticks out on the right (a negative margin: 15px on Bootstrap 3, half its gutter,
+   12px, on Bootstrap 5), which would make the scrolling tab scroll sideways */
 .tab-pane > .row {
   margin-right: 0;
+}
+/* the same for the rows that DT (DataTables) puts around a table, its search box and its info on
+   Bootstrap 5: no gutter at all, so that they fill the tab exactly, as the table does on Bootstrap 3 */
+.tab-pane .dataTables_wrapper > .row {
+  --bs-gutter-x: 0;
 }
 .tab-pane .plotly.html-widget-output {
   flex: 1 1 0;
   min-height: 300px;
+}
+
+/* the footer with the Cookie settings and Privacy links (analytics_footer()): its links centered, in
+   small text (on Bootstrap 3, analytics.css has the same rule) */
+.analytics-footer {
+  text-align: center;
+  font-size: small;
+  padding: 0.5rem 0;
 }
 
 
@@ -91,20 +109,20 @@ body > .container-fluid {
   }
 }
 
-/* Phones in portrait: the menu of the navbar toggle */
+/* Phones in portrait, Bootstrap 3: the menu of the navbar toggle */
 @media (max-width: 767px) {
   /* menu entries 40px high, for a finger (the compact desktop navbar has 25px) */
-  html body .navbar-nav > li > a {
+  html:not([data-bs-theme]) body .navbar-nav > li > a {
     height: auto;
     padding-top: 10px;
     padding-bottom: 10px;
   }
   /* the open menu shows all its entries, without a scroll box of its own */
-  html body .navbar-collapse {
+  html:not([data-bs-theme]) body .navbar-collapse {
     max-height: none;
   }
   /* the toggle button 40px high */
-  html body .navbar-toggle {
+  html:not([data-bs-theme]) body .navbar-toggle {
     padding-top: 12px;
     padding-bottom: 12px;
     margin-top: 5px;
@@ -112,11 +130,12 @@ body > .container-fluid {
   }
 }
 
-/* Phones held sideways (short touch screens, where the navbar does not collapse): navbar entries
-   40px high for a finger, and charts as high as the screen (less a little), so that a chart is seen
-   whole once the page is scrolled to it. */
+/* Phones held sideways (short touch screens, where the navbar of Bootstrap 3 does not collapse; that
+   of Bootstrap 5 does, below 992px): charts as high as the screen (less a little), so that a chart is
+   seen whole once the page is scrolled to it, and on Bootstrap 3 navbar entries 40px high for a
+   finger. */
 @media (max-height: 500px) and (pointer: coarse) {
-  html body .navbar-nav > li > a {
+  html:not([data-bs-theme]) body .navbar-nav > li > a {
     height: auto;
     padding-top: 10px;
     padding-bottom: 10px;
