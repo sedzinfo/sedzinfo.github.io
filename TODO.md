@@ -27,3 +27,6 @@
   of `shiny/layout.css`, the Bootstrap 3 branches of `shiny/layout.js` (`.in`,
   `menu.collapse('hide')`), and the Bootstrap 3 rules of `shiny/apps.css`
   (`html.dark-mode:not([data-bs-theme])`, `html:not([data-bs-theme])`).
+- **Colors without a name in `shiny/apps.css`**: `#aaa` (the zero lines of the charts in dark mode)
+  and `#6c757d` (the active button of the charts' menus in golemcrypto and golemstockindices, in
+  dark mode) are written as codes, while the comment of the first section asks for names.
