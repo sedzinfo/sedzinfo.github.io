@@ -24,7 +24,7 @@
 
 
 /* ------------------------------------------------------------------------------------------------
-   The colors by name, for every app: those of dark mode end in -dark, the links of light mode in
+   The colors by name, for every app: those of dark mode end in -dark, those of light mode in
    -light. Use these names, here and in the stylesheets of the apps, rather than new color codes: a
    color then changes in one place. The -rgb names are the same color as three numbers, for
    Bootstrap's variables and rgba() */
@@ -33,6 +33,9 @@
   --sedz-accent-light-rgb: 180, 83, 9;
   --sedz-accent-hover-light: #904207;      /* a link under the mouse, in light mode */
   --sedz-accent-hover-light-rgb: 144, 66, 7;
+  --sedz-panel-light: #f8f8f8;             /* the chart panels of golemenviro (in dark mode they are
+                                              --sedz-bg-alt-dark) */
+  --sedz-warning-light: #c9302c;           /* a warning, in red: an old reading in golemenviro */
   --sedz-bg-dark: #1e1e1e;                 /* the page, and a chart in full screen */
   --sedz-bg-dark-rgb: 30, 30, 30;
   --sedz-bg-alt-dark: #262626;             /* every other row of a table, the chart panels of golemenviro */
@@ -42,14 +45,18 @@
   --sedz-border-dark: #3a3a3a;             /* borders, and what sits on a panel: chosen items, slider bars */
   --sedz-border-strong-dark: #555;         /* the borders of inputs and buttons */
   --sedz-grid-dark: #444;                  /* the grid of the charts, the rail of their sliders */
+  --sedz-line-dark: #888;                  /* thin lines of charts: ticks of gauges, coastlines of maps */
+  --sedz-blue-dark: #6ea8fe;               /* the blue lines of charts: pure blue is too dark on dark */
   --sedz-text-dark: #ddd;                  /* text, and the black lines of charts */
   --sedz-text-muted-dark: #ccc;            /* the tabs of the navbar, the labels of sliders and tables */
-  --sedz-text-strong-dark: #fff;           /* the open tab, the tab under the mouse, typed text */
+  --sedz-text-strong-dark: #fff;           /* the open tab, the tab under the mouse, typed text, and the
+                                              black areas of charts */
   --sedz-accent-dark: #fabe76;             /* links: golemcrypto's orange (#F7931A), lighter, as Bootstrap
                                               makes it for dark mode */
   --sedz-accent-dark-rgb: 250, 190, 118;
   --sedz-accent-hover-dark: #fbcb91;       /* a link under the mouse */
   --sedz-accent-hover-dark-rgb: 251, 203, 145;
+  --sedz-warning-dark: #ff6b6b;            /* a warning, in red: lighter, to be readable on dark */
 }
 
 
@@ -161,7 +168,7 @@ html.dark-mode .js-plotly-plot .geo .land {
   fill: var(--sedz-panel-dark) !important;
 }
 html.dark-mode .js-plotly-plot .geo .coastlines path {
-  stroke: #888 !important;
+  stroke: var(--sedz-line-dark) !important;
 }
 
 
