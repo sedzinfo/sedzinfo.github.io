@@ -35,6 +35,8 @@
   --sedz-accent-hover-light-rgb: 144, 66, 7;
   --sedz-panel-light: #f8f8f8;             /* the chart panels of golemenviro (in dark mode they are
                                               --sedz-bg-alt-dark) */
+  --sedz-icon-light-rgb: 68, 68, 68;       /* the icons of the charts' toolbar, which are see-through:
+                                              only as three numbers */
   --sedz-warning-light: #c9302c;           /* a warning, in red: an old reading in golemenviro */
   --sedz-bg-dark: #1e1e1e;                 /* the page, and a chart in full screen */
   --sedz-bg-dark-rgb: 30, 30, 30;
@@ -42,11 +44,16 @@
   --sedz-bg-alt-dark-rgb: 38, 38, 38;
   --sedz-panel-dark: #2b2b2b;              /* the navbar, inputs, wells, code, the buttons of charts */
   --sedz-hover-dark: #3d4b5c;              /* the option of a dropdown or the chart button under the mouse */
+  --sedz-active-dark: #6c757d;             /* the active button of the charts' menus in golemcrypto and
+                                              golemstockindices, as in generate_button_colors() of
+                                              their R code */
   --sedz-border-dark: #3a3a3a;             /* borders, and what sits on a panel: chosen items, slider bars */
   --sedz-border-strong-dark: #555;         /* the borders of inputs and buttons */
   --sedz-grid-dark: #444;                  /* the grid of the charts, the rail of their sliders */
   --sedz-line-dark: #888;                  /* thin lines of charts: ticks of gauges, coastlines of maps */
+  --sedz-axis-dark: #aaa;                  /* the axes of charts at zero */
   --sedz-blue-dark: #6ea8fe;               /* the blue lines of charts: pure blue is too dark on dark */
+  --sedz-icon-dark-rgb: 255, 255, 255;     /* the icons of the charts' toolbar */
   --sedz-text-dark: #ddd;                  /* text, and the black lines of charts */
   --sedz-text-muted-dark: #ccc;            /* the tabs of the navbar, the labels of sliders and tables */
   --sedz-text-strong-dark: #fff;           /* the open tab, the tab under the mouse, typed text, and the
@@ -100,21 +107,21 @@ html:not([data-bs-theme]) a:focus {
   background-color: rgba(var(--chart-bg-rgb, var(--bs-body-bg-rgb, 255, 255, 255)), 0.5) !important;
 }
 .js-plotly-plot .modebar-btn .icon path {
-  fill: rgba(68, 68, 68, 0.3) !important;
+  fill: rgba(var(--sedz-icon-light-rgb), 0.3) !important;
 }
 .js-plotly-plot .modebar-btn:hover .icon path,
 .js-plotly-plot .modebar-btn.active .icon path {
-  fill: rgba(68, 68, 68, 0.7) !important;
+  fill: rgba(var(--sedz-icon-light-rgb), 0.7) !important;
 }
 html.dark-mode .js-plotly-plot .modebar-btn .icon path,
 [data-bs-theme="dark"] .js-plotly-plot .modebar-btn .icon path {
-  fill: rgba(255, 255, 255, 0.35) !important;
+  fill: rgba(var(--sedz-icon-dark-rgb), 0.35) !important;
 }
 html.dark-mode .js-plotly-plot .modebar-btn:hover .icon path,
 [data-bs-theme="dark"] .js-plotly-plot .modebar-btn:hover .icon path,
 html.dark-mode .js-plotly-plot .modebar-btn.active .icon path,
 [data-bs-theme="dark"] .js-plotly-plot .modebar-btn.active .icon path {
-  fill: rgba(255, 255, 255, 0.8) !important;
+  fill: rgba(var(--sedz-icon-dark-rgb), 0.8) !important;
 }
 
 /* the buttons of plotly's updatemenus (Play / Pause / Stop, Linear / Log): plotly paints the one under
@@ -126,7 +133,7 @@ html.dark-mode .js-plotly-plot .updatemenu-item-rect[style*="fill: rgb(244, 250,
   fill: var(--sedz-hover-dark) !important;
 }
 [data-bs-theme="dark"]:not(.dark-mode) .js-plotly-plot .updatemenu-item-rect[style*="fill: rgb(244, 250, 255)"] {
-  fill: #6c757d !important;
+  fill: var(--sedz-active-dark) !important;
 }
 
 
@@ -153,7 +160,7 @@ html.dark-mode .js-plotly-plot .gridlayer path {
   stroke: var(--sedz-grid-dark) !important;
 }
 html.dark-mode .js-plotly-plot .zerolinelayer path {
-  stroke: #aaa !important;
+  stroke: var(--sedz-axis-dark) !important;
 }
 /* the buttons and the slider of the animations */
 html.dark-mode .js-plotly-plot .updatemenu-item-rect {
