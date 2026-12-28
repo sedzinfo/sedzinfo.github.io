@@ -12,7 +12,8 @@ build_sitemap.py. It
 - and writes .github/indexnow.json once IndexNow accepts them. The workflow commits it.
 The first run sends every page. Each page is requested with the ETag from the last run, so a site
 that has not been redeployed answers 304 and is not downloaded again. A page that cannot be read
-keeps its old fingerprint and is tried again on the next run.
+keeps its old fingerprint and is tried again on the next run. A page that is no longer in the sitemaps
+is read once more: it is sent only if it is gone or changed, and then it leaves the record.
 
 IndexNow checks that the site is ours by loading the key file: <key>.txt at the root of this
 repository, whose name and content are both the key. To change the key, replace that file.
@@ -150,8 +151,10 @@ pages = sitemap_pages()
 if pages is None:
     sys.exit(0)
 
+dropped = set(old) - set(pages)   # no longer in the sitemaps: deleted, or left out by build_sitemap.py
+urls = pages + sorted(dropped)
 with ThreadPoolExecutor(max_workers=8) as pool:
-    results = dict(zip(pages, pool.map(lambda url: read(url, (old.get(url) or [None])[0]), pages)))
+    results = dict(zip(urls, pool.map(lambda url: read(url, (old.get(url) or [None])[0]), urls)))
 
 new, send, failed = {}, [], []
 for url, (status, etag, body) in results.items():
@@ -169,11 +172,13 @@ for url, (status, etag, body) in results.items():
         failed.append(f"{url} ({body})")
         if before:
             new[url] = before
-send += [url for url in old if url not in results]   # dropped from every sitemap
+    if url in dropped and status in ("ok", "same"):
+        del new[url]                  # still there, but left out of the sitemaps
 send.sort()
 
 counts = {s: sum(r[0] == s for r in results.values()) for s in ("ok", "same", "gone", "error")}
-print(f"{len(pages)} pages: {counts['ok']} downloaded, {counts['same']} not redeployed (304), "
+print(f"{len(urls)} pages, {len(dropped)} of them no longer in the sitemaps: "
+      f"{counts['ok']} downloaded, {counts['same']} not redeployed (304), "
       f"{counts['gone']} gone, {counts['error']} unreadable; {len(send)} to send")
 for line in failed[:10]:
     print(f"::warning::{line} could not be read; it is tried again next run")

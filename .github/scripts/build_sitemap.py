@@ -5,8 +5,11 @@ Run by .github/workflows/sitemap.yml every day and on demand. It
 - finds the sitemaps of each site: <site>/sitemap.xml, or, for a site without one (vignettes holds
   several Quarto sites behind a hub page), the sitemap.xml of each folder its landing page links to,
 - keeps the sitemaps that load and list pages (<urlset>),
-- writes sitemap.xml, the index of those sitemaps, and sitemap-home.xml: the home page, plus the
-  landing page of every site with no sitemap at its root, since no other sitemap lists those pages.
+- writes sitemap-packages.xml: the pages of the package sites, without the thin pages that pkgdown
+  puts in their own sitemaps (see drop_thin_pages),
+- writes sitemap-home.xml: the home page, plus the landing page of every site with no sitemap at its
+  root, since no other sitemap lists those pages,
+- writes sitemap.xml, the index of these two files and of the sitemaps of the other sites.
 A file is rewritten only when its content changes. If a site cannot be reached (an error other than
 404), nothing is written, so a short outage does not drop a site from the index.
 
@@ -28,6 +31,8 @@ OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER", "sedzinfo")
 BASE = f"https://{OWNER.lower()}.github.io/"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 HEADER = "<!-- Written by .github/scripts/build_sitemap.py (workflow: .github/workflows/sitemap.yml). Do not edit by hand. -->\n"
+# how pkgdown writes the desc that _pkgdown.yml gives to a group of internal functions
+INTERNAL = '<div class="section-desc"><p>Internal functions'
 
 
 def fetch(url, api=False):
@@ -58,15 +63,37 @@ def fetch(url, api=False):
 
 
 def lists_pages(url):
-    """True when url is a sitemap that lists pages (<urlset>), not a missing file or a sitemap index."""
+    """The pages that the sitemap at url lists (<urlset>): none for a missing file or a sitemap index."""
     body = fetch(url)
     if body is None:
-        return False
+        return []
     try:
-        return ET.fromstring(body).tag == NS + "urlset"
+        return [loc.text.strip() for loc in ET.fromstring(body).findall(f"{NS}url/{NS}loc")]
     except ET.ParseError:
         print(f"::warning::{url} is not valid XML; left out")
-        return False
+        return []
+
+
+def drop_thin_pages(site, pages):
+    """The pages of a site without the thin ones, which no search should lead to:
+    - 404.html, and TODO.html, which pkgdown makes of a package's TODO.md,
+    - the help pages that the site's reference index does not link to. pkgdown lets only internal
+      functions (@keywords internal) be missing there; the pages of functions that were renamed or
+      removed, which pkgdown does not delete, are missing too,
+    - the help pages that the index lists under a description that starts with "Internal functions",
+      as it does for the modules of golemeurostat and golemworldbank."""
+    index = site + "reference/index.html"
+    help_pages = {page for page in pages if page.startswith(site + "reference/")} - {index}
+    public = set()
+    if help_pages:
+        for section in (fetch(index) or b"").decode("utf-8", "replace").split("<h2"):
+            if INTERNAL not in section:
+                public |= {urljoin(index, href) for href in re.findall(r'href="([^"#?]+)', section)}
+        if not public & help_pages:
+            print(f"::warning::{index} links to no help page; all of them are kept")
+            public = help_pages
+    thin = (help_pages - public) | {site + "404.html", site + "TODO.html"}
+    return [page for page in pages if page not in thin]
 
 
 def pages_repos():
@@ -102,11 +129,26 @@ def write(path, text):
     print(f"{path}: written")
 
 
-sitemaps, home = [], [BASE]
+def write_urlset(path, pages):
+    """Write a sitemap that lists pages."""
+    write(path,
+          '<?xml version="1.0" encoding="UTF-8"?>\n' + HEADER
+          + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"  <url><loc>{escape(u)}</loc></url>\n" for u in pages)
+          + "</urlset>\n")
+
+
+sitemaps, home, packages = [], [BASE], []
 for repo in pages_repos():
     site = f"{BASE}{repo}/"
-    if lists_pages(site + "sitemap.xml"):
-        sitemaps.append(site + "sitemap.xml")
+    pages = lists_pages(site + "sitemap.xml")
+    if pages:
+        kept = drop_thin_pages(site, pages)
+        if kept == pages:
+            sitemaps.append(site + "sitemap.xml")
+        else:
+            packages += kept
+            print(f"{site}: {len(kept)} of {len(pages)} pages kept")
         continue
     folders = linked_folders(site)
     if folders is None:
@@ -118,14 +160,12 @@ for repo in pages_repos():
     if not found:
         print(f"::warning::{site} has no sitemap; only its landing page is listed, in sitemap-home.xml")
 
-write("sitemap-home.xml",
-      '<?xml version="1.0" encoding="UTF-8"?>\n' + HEADER
-      + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + "".join(f"  <url><loc>{escape(u)}</loc></url>\n" for u in home)
-      + "</urlset>\n")
+write_urlset("sitemap-home.xml", home)
+write_urlset("sitemap-packages.xml", packages)
 write("sitemap.xml",
       '<?xml version="1.0" encoding="UTF-8"?>\n' + HEADER
       + '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + "".join(f"  <sitemap><loc>{escape(u)}</loc></sitemap>\n" for u in [BASE + "sitemap-home.xml"] + sitemaps)
+      + "".join(f"  <sitemap><loc>{escape(u)}</loc></sitemap>\n"
+                for u in [BASE + "sitemap-home.xml", BASE + "sitemap-packages.xml"] + sitemaps)
       + "</sitemapindex>\n")
-print(f"{len(sitemaps)} site sitemaps; home pages: {', '.join(home)}")
+print(f"{len(packages)} pages of package sites; {len(sitemaps)} other sitemaps; home pages: {', '.join(home)}")
