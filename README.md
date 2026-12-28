@@ -6,13 +6,14 @@ Home page for the sites published from the [sedzinfo](https://github.com/sedzinf
 
 Each file below is kept here only, and loaded by its full address (`https://sedzinfo.github.io/...`),
 so a fix reaches every site and app that uses it without deploying them again. Browsers may keep
-the old file for up to 10 minutes after a push. Push this repository before an app that starts
-using a new file is deployed, or the app asks for a file that is not there yet.
+the old file for up to 10 minutes after a push. Push this repository before an app or a site that
+starts using a new file is published, or it asks for a file that is not there yet.
 
 | File | What it does | Used by |
 |---|---|---|
 | `consent.js` | cookie banner; loads Google Analytics only after the visitor accepts | every site and app with analytics |
 | `footer.js` | the footer of the sites | the home page and the vignettes sites |
+| `pkgdown/sites.css` | the stylesheet of the pkgdown sites: wide code, the footer and captions, and on phones plotly's toolbar, chart titles, formulas and wide tables; each site imports it in its `pkgdown/extra.css`, which keeps only its own rules | all 14 pkgdown sites |
 | `shiny/apps.css` | the stylesheet of the apps: dark mode, plotly's toolbar, the About tab, the footer, tap targets on phones; each app keeps only its own rules | all 7 apps |
 | `shiny/layout.css` | the layout of the apps whose tabs are charts under a navbar: a compact navbar, charts that fill the window, and on phones a page that scrolls, with entries big enough for a finger | golemeurostat, golemworldbank |
 | `shiny/layout.js` | the charts of those apps laid out for a phone (smaller font and margins, wrapped titles, the animation buttons under the chart) | golemeurostat, golemworldbank |

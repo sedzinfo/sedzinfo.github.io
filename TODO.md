@@ -4,12 +4,10 @@
 
 - **Links hard to read**: the home page, the 14 pkgdown sites and the 4 Quarto sites use
   Bootswatch flatly, whose links are green (#18bc9c): a contrast of 2.4:1 on white, where text
-  needs 4.5:1. The Shiny apps use #b45309 (5.0:1) in light mode (`shiny/apps.css`).
-- **No shared stylesheet for the pkgdown sites**: each keeps a copy of `pkgdown/extra.css`. 9 are
-  the same. Four add rules: golemcrypto (wide DT tables, chart titles on phones), golemenviro
-  (captions, plotly's toolbar), golemstockindices (chart titles on phones) and rwf (wide tables).
-  golemworldbank's copy sets the height of the charts, and lacks the phone rules for wide math and
-  SVGs that the others have.
+  needs 4.5:1. The Shiny apps use #b45309 (5.0:1) in light mode (`shiny/apps.css`). For the
+  pkgdown sites one rule in `pkgdown/sites.css` is enough.
+- **Stylesheet of the pkgdown sites**: push this repository before the 14 packages: their
+  `pkgdown/extra.css` imports `pkgdown/sites.css`, which is not live yet.
 
 ## Shiny apps
 
