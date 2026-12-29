@@ -7,9 +7,9 @@
   <url><loc>https://sedzinfo.github.io/covid/news/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/covid/reference/covid.html</loc></url>
   <url><loc>https://sedzinfo.github.io/covid/reference/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemcat/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/index.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcat/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/reference/cat_answer.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/reference/cat_item.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/reference/cat_results.html</loc></url>
@@ -94,9 +94,9 @@
   <url><loc>https://sedzinfo.github.io/golemenviro/reference/run_app.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/reference/symbol_mean.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/reference/who_guidelines.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemeurostat/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/index.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemeurostat/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/check_indicators.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/compute_indicator_change.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_all_values.html</loc></url>
@@ -119,9 +119,9 @@
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/render_change_table.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/render_index_table.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/run_app.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemirt/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/index.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemirt/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/cat_answer.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/cat_item.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/cat_results.html</loc></url>
@@ -184,8 +184,8 @@
   <url><loc>https://sedzinfo.github.io/golemirt/reference/get_example_questionnaires.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/integrate_cat.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemirt/reference/plot_cat_trajectory.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/plot_category_curves.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemirt/reference/plot_cat_trajectory.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/plot_loglik_surface.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/plot_loglik_surfaces.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/plot_mirt_contour.html</loc></url>
@@ -239,13 +239,13 @@
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/seasonality_table.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/seasonality_text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/volatility_text.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemworldbank/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/articles/animated.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/articles/golemworldbank.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/articles/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/articles/tables.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/index.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemworldbank/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/reference/compute_indicator_change.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/reference/country_code.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/reference/format_value.html</loc></url>
@@ -447,11 +447,10 @@
   <url><loc>https://sedzinfo.github.io/rwf/articles/GLM_PLOT_ANOVA.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/articles/GLM_RELIABILITY.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/articles/GLM_SEM.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/rwf/articles/NLP.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/articles/index.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/rwf/articles/NLP.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/rwf/reference/c_bind.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/call_to_string.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/cdf.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/cdff.html</loc></url>
@@ -513,6 +512,7 @@
   <url><loc>https://sedzinfo.github.io/rwf/reference/confusion.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/confusion_matrix_percent.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/convert_excel_unix_timestamp.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/rwf/reference/c_bind.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/data_frame_index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/decompose_datetime.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/deg2rad.html</loc></url>
@@ -559,9 +559,9 @@
   <url><loc>https://sedzinfo.github.io/rwf/reference/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/install_all_packages.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/install_load.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/rwf/reference/key_to_cfa_model.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/k_fold.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/k_sample.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/rwf/reference/key_to_cfa_model.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/matrix_triangle.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/min_max_index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rwf/reference/model_loadings.html</loc></url>
