@@ -28,10 +28,11 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
 // - long titles, axis titles and legend names are broken into lines that fit;
 // - the Play, Pause and Stop buttons are in a row under the x axis, the year slider under them;
 // - upright, the title is under the plotly toolbar and the legend under the title, above the
-//   plot, the color bar of the map lies under the map, and a chart grows when its plot would be
-//   too short (the page scrolls);
-// - sideways, where the height is short, a short title is at the top left, beside the toolbar,
-//   and the legend at the right of the plot;
+//   plot, with a note between them if the chart has one (golemeurostat: the correlation of the
+//   Scatterplot, the years that the pyramid leaves out), the color bar of the map lies under the
+//   map, and a chart grows when its plot would be too short (the page scrolls);
+// - sideways, where the height is short, a short title is at the top left, beside the toolbar, a
+//   note under them, and the legend at the right of the plot;
 // - the bubbles of the Scatterplot and the year of the Barplot are smaller, the Barplot labels
 //   fewer ranks, and the pyramid has fewer ticks, smaller labels on its bars and room for them.
 // The phones are the screens of layout.css, and on a page without a server also every place narrower
@@ -43,6 +44,7 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
   var FONT = 12, TITLE = 14, LEGEND = 11;
   var LINE = 1.3;      // plotly puts the lines of a text 1.3 font sizes apart
   var TOOLBAR = 30;    // the height of the plotly toolbar, at the top right of the chart
+  var BUTTONS = 360;   // and its width, with the gap to a text beside it
   var canvas = document.createElement('canvas').getContext('2d');
 
   // the width of a text in the font of plotly
@@ -50,10 +52,11 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
     canvas.font = size + 'px "Open Sans", verdana, arial, sans-serif';
     return canvas.measureText(text).width;
   }
-  // the words of a text in lines no wider than max (a longer word has a line of its own)
+  // the words of a text in lines no wider than max (a longer word has a line of its own), without the
+  // breaks that a long text has for a desktop window
   function lines(text, size, max) {
     var out = [], line = '';
-    String(text).split(' ').forEach(function(word) {
+    String(text).replace(/<br>/g, ' ').split(' ').forEach(function(word) {
       var next = line ? line + ' ' + word : word;
       if (line && textWidth(next, size) > max) {
         out.push(line);
@@ -75,6 +78,14 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
     var traces = x.data.slice();
     (x.frames || []).forEach(function(frame) { traces = traces.concat(frame.data || []); });
     return traces;
+  }
+  // the annotations of the chart and of every frame of its animation
+  function allAnnotations(x) {
+    var annotations = (x.layout.annotations || []).slice();
+    (x.frames || []).forEach(function(frame) {
+      annotations = annotations.concat((frame.layout && frame.layout.annotations) || []);
+    });
+    return annotations;
   }
   // bars with their labels outside (plotly R gives textposition for every bar)
   function labelsOutside(trace) {
@@ -102,19 +113,22 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
     // the left margin that the y axis takes: at the least (tick labels of 20px) and at the most
     var leftMin = 8 + 20 + yTitleLines * FONT * LINE, leftMax = leftMin + 30;
 
+    // in an app the toolbar has a second row of 24px where its buttons do not fit in one (328px, fewer
+    // on a map). On the sites it is above the chart (/pkgdown/sites.css)
+    var toolbar = TOOLBAR + (W < 328 && !L.geo && !page ? 24 : 0);
     // the title: upright under the toolbar, sideways (when short) at the top left, beside it
-    var top = TOOLBAR, title = titleText(L.title);
+    var top = toolbar, title = titleText(L.title);
     var titleLines = title ? lines(title, TITLE, W - 16) : [];
-    if (wide && titleLines.length === 1 && textWidth(title, TITLE) < W - 360) {
-      L.title = {text: title, font: {size: TITLE}, xref: 'container', x: 0, xanchor: 'left',
+    if (wide && titleLines.length === 1 && textWidth(titleLines[0], TITLE) < W - BUTTONS) {
+      L.title = {text: titleLines[0], font: {size: TITLE}, xref: 'container', x: 0, xanchor: 'left',
                  yref: 'container', y: 1, yanchor: 'top', pad: {l: 8, t: 8}};
       top = 8 + TITLE * LINE;
     } else if (title) {
       // plotly puts a title of more than one line 10px higher than a title of one line
       L.title = {text: titleLines.join('<br>'), font: {size: TITLE}, xref: 'container', x: 0.5,
                  xanchor: 'center', yref: 'container', y: 1, yanchor: 'top',
-                 pad: {t: titleLines.length > 1 ? TOOLBAR + 10 : TOOLBAR}};
-      top = TOOLBAR + titleLines.length * TITLE * LINE;
+                 pad: {t: titleLines.length > 1 ? toolbar + 10 : toolbar}};
+      top = toolbar + titleLines.length * TITLE * LINE;
     }
 
     // the legend. Sideways it is at the right of the plot. Upright it is above the plot, under the
@@ -123,13 +137,15 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
     var legendHeight = 0, legendWidth = 0;
     if (legend) {
       var names = x.data.map(function(trace) { return trace.name || ''; });
+      var order = L.legend && L.legend.traceorder;   // the order that the chart gives its legend
+      if (order === 'reversed') names.reverse();
       var widths = names.map(function(name) { return textWidth(name, LEGEND) + 45; });
       var max, columns;
       if (wide) {
         max = 150;
         L.legend = {orientation: 'v', x: 1, xanchor: 'left', y: 1, yanchor: 'top', font: {size: LEGEND}};
         legendWidth = max + 50;
-        top = Math.max(top, TOOLBAR);
+        top = Math.max(top, toolbar);
       } else if (widths.reduce(function(a, b) { return a + b; }, 0) <= W - leftMax - 8) {
         max = W - 70;
         columns = names.length;
@@ -142,6 +158,7 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
         L.legend = {orientation: 'h', x: -(leftMin - 4) / (W - leftMin - 8), xanchor: 'left', y: 1,
                     yanchor: 'bottom', font: {size: LEGEND}, entrywidth: nameWidth, entrywidthmode: 'pixels'};
       }
+      if (order) L.legend.traceorder = order;
       traces.forEach(function(trace) {
         if (trace.name) trace.name = lines(trace.name, LEGEND, max).join('<br>');
       });
@@ -157,15 +174,33 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
         legendHeight = Math.ceil(legendHeight) + 4;
       }
     }
-    // the plot starts under the title and the legend (plotly puts the legend right above the plot)
+    // a text centered over or under the plot may be wider than the plot, not than the chart
+    var middle = function(left) { return left + (W - left - 8 - legendWidth) / 2; };
+    var half = Math.min(middle(leftMin) - 4, W - 4 - middle(leftMax));
+
+    // a note is a text that the chart has right above its plot. Upright it goes above the legend;
+    // sideways under the title and the toolbar, or beside the toolbar when it is short and the chart
+    // has no title. Every year of an animation gets the room of the longest note, and the text of a
+    // later year, which golemeurostat writes over that of the first, stays in the same place
+    var noteHeight = 0, noteWidth = 0;
+    allAnnotations(x).forEach(function(a) {
+      if (a.yref !== 'paper' || a.y !== 1 || a.yanchor !== 'bottom') return;
+      var note = lines(a.text || '', LEGEND, wide ? W - leftMax - 8 : 2 * half);
+      a.text = note.join('<br>');
+      a.font = $.extend({}, a.font, {size: LEGEND});
+      if (!wide) $.extend(a, {x: 0.5, xanchor: 'center', yshift: legendHeight});
+      a.align = a.xanchor;
+      noteHeight = Math.max(noteHeight, note.length * LEGEND * LINE + 4);
+      note.forEach(function(line) { noteWidth = Math.max(noteWidth, textWidth(line, LEGEND)); });
+    });
+    if (noteHeight && (!wide || title || leftMax + noteWidth > W - BUTTONS)) top = Math.max(top, toolbar) + noteHeight;
+    // the plot starts under the title, the note and the legend (plotly puts the legend right above
+    // the plot)
     L.margin.t = Math.ceil(top + (legendHeight || 6));
 
     // the x axis title in lines (in the font of the chart: plotly makes axis titles 1.2 times
     // bigger), then the room under the plot for its labels (or the color bar)
     if (xa && titleText(xa.title)) {
-      // the title is centered under the plot, and may be wider than the plot, not than the chart
-      var middle = function(left) { return left + (W - left - 8 - legendWidth) / 2; };
-      var half = Math.min(middle(leftMin) - 4, W - 4 - middle(leftMax));
       xa.title = $.extend(typeof xa.title === 'object' ? xa.title : {},
                           {text: lines(titleText(xa.title), FONT, 2 * half).join('<br>'), font: {size: FONT}});
     }
@@ -244,13 +279,9 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
         m.size = Array.isArray(m.size) ? m.size.map(function(s) { return s * scale; }) : m.size * scale;
       }
     });
-    function smallYear(annotations) {
-      (annotations || []).forEach(function(a) {
-        if (a.font && a.font.size > 100) a.font.size = Math.min(a.font.size, Math.round(W / 3));
-      });
-    }
-    smallYear(L.annotations);
-    (x.frames || []).forEach(function(frame) { if (frame.layout) smallYear(frame.layout.annotations); });
+    allAnnotations(x).forEach(function(a) {
+      if (a.font && a.font.size > 100) a.font.size = Math.min(a.font.size, Math.round(W / 3));
+    });
 
     // Play, Pause and Stop in one menu under the x axis, in the row of the year of the slider;
     // the slider under them
