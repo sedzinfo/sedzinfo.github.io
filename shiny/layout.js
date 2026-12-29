@@ -2,7 +2,9 @@
 // golemworldbank, both on Bootstrap 5 since 2026-12-14 (their copies on shinyapps.io are on
 // Bootstrap 3 until they are deployed again, hence the Bootstrap 3 branches). It is kept here only
 // (https://sedzinfo.github.io/shiny/layout.js), and each app loads it with layout.css (shared_layout()
-// in its R code). A change here reaches both apps without deploying them: check it in both, on a
+// in its R code). The pkgdown site of golemworldbank loads it too, without layout.css (_pkgdown.yml),
+// for the same charts in its articles and help pages. A change here reaches the apps without
+// deploying them, and the site without building it: check it in both apps and in the articles, on a
 // phone upright and sideways.
 
 // Phones: close the menu of the navbar toggle once a tab is chosen in it, so that the
@@ -20,7 +22,8 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
 // Phones: a layout of the charts that fits a phone. The charts are made for a desktop window
 // (a 20px font, 100px margins, the legend over the plot, the Play, Pause and Stop buttons and
 // the year slider over the labels of the x axis), which leaves a phone almost no room for the
-// plot. On a phone the chart that the server sends is changed just before plotly draws it:
+// plot. On a phone the chart that the server sends, or that a page without a server holds, is
+// changed just before plotly draws it:
 // - the font is 12px, and the margins only as wide as the labels need;
 // - long titles, axis titles and legend names are broken into lines that fit;
 // - the Play, Pause and Stop buttons are in a row under the x axis, the year slider under them;
@@ -31,7 +34,8 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
 //   and the legend at the right of the plot;
 // - the bubbles of the Scatterplot and the year of the Barplot are smaller, the Barplot labels
 //   fewer ranks, and the pyramid has fewer ticks, smaller labels on its bars and room for them.
-// The phones are the screens of layout.css. A desktop window draws the chart as it is sent.
+// The phones are the screens of layout.css, and on a page without a server also every place narrower
+// than 600px. A desktop window draws the chart as it is sent.
 // When the width of a chart changes (a phone turned sideways), it is drawn again for the new
 // width.
 (function() {
@@ -165,22 +169,30 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
       xa.title = $.extend(typeof xa.title === 'object' ? xa.title : {},
                           {text: lines(titleText(xa.title), FONT, 2 * half).join('<br>'), font: {size: FONT}});
     }
-    var below = 6, colorbar = false;
+    var below = 6, colorbar = false, barTitle = false;
     traces.forEach(function(trace) {
       if (!trace.colorbar) return;
       colorbar = true;
+      var text = titleText(trace.colorbar.title);
       $.extend(trace.colorbar, wide ? {thickness: 10, len: 0.9, xpad: 4} :
                {orientation: 'h', x: 0.5, xanchor: 'center', y: 0, yanchor: 'top', len: 0.9,
                 thickness: 10, xpad: 0, ypad: 4});
+      // above the bar: beside a bar that lies, plotly draws the title over its left end
+      if (text && !wide) {
+        barTitle = true;
+        trace.colorbar.title = {text: text, side: 'top', font: {size: FONT}};
+      }
     });
-    if (colorbar && !wide) below += 10 + 4 + FONT * LINE + 8;
+    if (colorbar && !wide) below += 10 + 4 + FONT * LINE + 8 + (barTitle ? FONT * LINE + 4 : 0);
     if (xa && !L.geo && xa.showticklabels !== false) below += FONT * LINE + 4;
     if (xa && titleText(xa.title)) {
-      // plotly puts a title of n lines n - 1 lines lower than a title of one line
+      // plotly puts a title of n lines n - 1 lines lower than a title of one line, and one without a
+      // standoff 10px lower under an axis without labels (the Barplot of golemeurostat)
       var n = titleText(xa.title).split('<br>').length;
-      below += (2 * n - 1) * FONT * LINE + (xa.title.standoff || 0) + 6;
+      var lower = xa.title.standoff === undefined && xa.showticklabels === false ? 10 : 0;
+      below += (2 * n - 1) * FONT * LINE + (xa.title.standoff || 0) + lower + 6;
     }
-    var controls = animated ? 80 : 0;   // the buttons and the slider under them
+    var controls = animated ? 92 : 0;   // the buttons and the slider under them
     var plotHeight = H - top - legendHeight - below - controls;
     var plotWidth = Math.max(100, W - 80 - legendWidth);
     // upright, where the page scrolls, a chart grows to keep its plot 220px high (the
@@ -197,14 +209,20 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
                           {text: lines(titleText(ya.title), FONT, plotHeight * 0.9).join('<br>'), font: {size: FONT}});
     }
 
-    // the pyramid: a tick for every 1% leaves no room for the labels, and the labels outside the
-    // longest bars need room at the ends of the axis
+    // the pyramid: the labels outside the longest bars need 30px at the ends of the axis, of which
+    // the chart may bring a part
     if (traces.some(labelsOutside) && xa && xa.range) {
-      var room = (xa.range[1] - xa.range[0]) * 30 / plotWidth;
+      var unit = plotWidth / (xa.range[1] - xa.range[0]), longest = 0;
+      traces.filter(labelsOutside).forEach(function(trace) {
+        [].concat(trace.x || []).forEach(function(val) { longest = Math.max(longest, Math.abs(val)); });
+      });
+      var room = Math.max(0, 30 / unit - (xa.range[1] - longest));
       xa.range = [xa.range[0] - room, xa.range[1] + room];
     }
-    if (xa && xa.tickmode === 'array' && xa.tickvals && xa.tickvals.length > 20 && xa.range) {
-      var step = tickStep(plotWidth / (xa.range[1] - xa.range[0]), 45);
+    // and the labels of its ticks need 36px each: every tick of the chart, or every 2nd, 5th, ...
+    if (xa && xa.tickmode === 'array' && xa.tickvals && xa.tickvals.length > 1 && xa.range) {
+      var every = xa.tickvals[1] - xa.tickvals[0];
+      var step = every * tickStep(every * plotWidth / (xa.range[1] - xa.range[0]), 36);
       var keep = xa.tickvals.map(function(val) { return val % step === 0; });
       xa.tickvals = xa.tickvals.filter(function(val, i) { return keep[i]; });
       xa.ticktext = xa.ticktext.filter(function(val, i) { return keep[i]; });
@@ -245,7 +263,9 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
                         font: {size: FONT}}];
       $.extend(slider, {x: 0, len: 1, xanchor: 'left', y: 0, yanchor: 'top', font: {size: LEGEND},
                         pad: {t: below, l: 0, r: 0, b: 4}});
+      // the rail starts 22px (instead of 10) under the year, where its handle is clear of the buttons
       slider.currentvalue = $.extend({}, slider.currentvalue, {
+        offset: 22,
         font: $.extend({}, slider.currentvalue && slider.currentvalue.font, {size: FONT})
       });
     }
@@ -261,8 +281,36 @@ $(document).on('click', '.navbar-collapse.in a[data-toggle="tab"], .navbar-colla
     if (phone.matches) e.value = fit(e.value, el);
   });
 
+  // A page without a server, such as an article of a package: htmlwidgets draws its charts once the
+  // page has loaded (this script runs before that), from the data in the page. A fitted copy is drawn
+  // on a phone, and wherever the page is not as wide for a chart as a phone sideways: on a tablet
+  // upright, the table of contents stands beside the charts.
+  var page = !!window.HTMLWidgets && !window.HTMLWidgets.shinyMode;
+  function pageWidth(el) {
+    return phone.matches || el.clientWidth < 600 ? el.clientWidth : 0;
+  }
+  if (page) {
+    window.HTMLWidgets.widgets.forEach(function(widget) {
+      if (widget.name !== 'plotly') return;
+      var draw = widget.renderValue;
+      widget.renderValue = function(el, x, instance) {
+        el.fittedWidth = pageWidth(el);
+        draw.call(widget, el, el.fittedWidth ? fit({x: x}, el).x : x, instance);
+      };
+    });
+  }
+
   // a chart whose width changed (or that went from a phone to a desktop, or back) is drawn again
   function refit() {
+    if (page) {
+      var changed = $('.plotly.html-widget-static-bound').filter(function() {
+        return this.offsetParent && Math.abs(pageWidth(this) - this.fittedWidth) >= 20;
+      });
+      // htmlwidgets draws the charts without this class, and runs what they do once drawn
+      changed.css('min-height', '').removeClass('html-widget-static-bound');
+      if (changed.length) window.HTMLWidgets.staticRender();
+      return;
+    }
     $('.plotly.html-widget-output').each(function() {
       var el = this, width = phone.matches ? el.clientWidth : 0;
       var binding = $(el).data('shiny-output-binding');

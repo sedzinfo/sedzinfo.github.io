@@ -10,6 +10,10 @@
 // - The server is told (input$dark_mode), for the colors it draws itself, such as those of the
 //   heatmap of the Daily Pattern tab of golemenviro.
 // - The axes of 3D charts, which WebGL draws out of the reach of CSS, are recolored through plotly.
+// Whatever the mode, it also fits the charts of a tab to the page when the tab opens. A chart drawn
+// while its tab is hidden, because the visitor left the tab before it had loaded, would stay 700px
+// wide, plotly's default. golemcrypto and golemstockindices, which do not load this file, have the same
+// script in their R/app_ui.R.
 (function() {
   const key = 'dark-mode';
   const saved = (function() { try { return localStorage.getItem(key); } catch (e) { return null; } })();
@@ -76,5 +80,11 @@
     collapse.append(list);
     // a 3D chart drawn later, or drawn again
     $(document).on('plotly_afterplot', '.js-plotly-plot', function() { sceneColors(this); });
+  });
+
+  // the charts that show once a tab has opened: plotly draws again only those that do not fit.
+  // Bootstrap 3 tells only jQuery that a tab has opened, so addEventListener() would miss it
+  $(document).on('shown.bs.tab', function() {
+    $('.js-plotly-plot:visible').each(function() { Plotly.Plots.resize(this); });
   });
 })();
