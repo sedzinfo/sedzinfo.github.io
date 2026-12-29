@@ -6,8 +6,6 @@
   Bootswatch flatly, whose links are green (#18bc9c): a contrast of 2.4:1 on white, where text
   needs 4.5:1. The Shiny apps use #b45309 (5.0:1) in light mode (`shiny/apps.css`). For the
   pkgdown sites one rule in `pkgdown/sites.css` is enough.
-- **Stylesheet of the pkgdown sites**: push this repository before the 14 packages: their
-  `pkgdown/extra.css` imports `pkgdown/sites.css`, which is not live yet.
 
 ## Shiny apps
 
