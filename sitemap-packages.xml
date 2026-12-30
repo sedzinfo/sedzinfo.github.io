@@ -41,6 +41,11 @@
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_episodes.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_garch_fit.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_garch_forecast.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_garch_risk.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_garch_variance.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_kupiec_test.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_monthly_returns.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_moving_average.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_normalized_prices.html</loc></url>
@@ -49,13 +54,17 @@
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_seasonal_returns.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/drawdown_table.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_volume_ratio.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/generate_drawdown_table.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/generate_drawdown_text.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/generate_listings_table.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/generate_seasonality_table.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/generate_seasonality_text.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/generate_volatility_text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/get_coins.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/get_history.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/get_listings.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/listings_table.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/plot_compare.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/plot_drawdowns.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/plot_forecast.html</loc></url>
@@ -65,9 +74,6 @@
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/plot_treemap.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/run_app.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/seasonality_table.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/seasonality_text.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemcrypto/reference/volatility_text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/articles/air-quality.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/articles/daily-pattern.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/articles/golemenviro.html</loc></url>
@@ -206,27 +212,40 @@
   <url><loc>https://sedzinfo.github.io/golemstockindices/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/news/index.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_bad_rates.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_bollinger_bands.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_analysis.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_episodes.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_garch_fit.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_garch_forecast.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_garch_risk.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_garch_variance.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_index_summary.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_kupiec_test.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_market_status.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_monthly_returns.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_months_back.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_moving_average.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_normalized_prices.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_relative_prices.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_rsi.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_seasonality_analysis.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_seasonal_returns.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_streak.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_volatility_analysis.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_volume_ratio.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/convert_prices.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/drawdown_table.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/drawdown_text.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/generate_drawdown_table.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/generate_drawdown_text.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/generate_overview_table.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/generate_seasonality_table.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/generate_seasonality_text.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/generate_volatility_text.html</loc></url>
+  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/get_currency_rates.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/get_history.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/get_indices.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/overview_table.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/plot_compare.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/plot_drawdowns.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/plot_forecast.html</loc></url>
@@ -236,9 +255,6 @@
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/run_app.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/seasonality_table.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/seasonality_text.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemstockindices/reference/volatility_text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/articles/animated.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/articles/golemworldbank.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/articles/index.html</loc></url>
