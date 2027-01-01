@@ -119,12 +119,113 @@
     </div>
 
     <h2 class="h4 mt-5 mb-4" id="packages">Packages</h2>
+    <!-- every package site has its card here, so that search engines find the site without running the script at
+         the end of this page. That script adds a card for a site that has none here: then add one here too -->
     <div class="row row-cols-1 row-cols-md-2 g-4" id="cards">
       <div class="col" data-repo="rwf">
         <a class="card h-100 site-card" href="rwf/">
           <div class="card-body">
             <h2 class="card-title h5">rwf</h2>
             <p class="card-text">R package for statistical reporting and visualization of common methods in psychology: ANOVA, regression, t-tests, CFA, IRT and Thurstonian models.</p>
+          </div>
+          <div class="card-footer text-muted small">R package</div>
+        </a>
+      </div>
+      <div class="col" data-repo="covid">
+        <a class="card h-100 site-card" href="covid/">
+          <div class="card-body">
+            <h2 class="card-title h5">covid</h2>
+            <p class="card-text">Time series of deaths and infections by COVID-19</p>
+          </div>
+          <div class="card-footer text-muted small">Shiny application</div>
+        </a>
+      </div>
+      <div class="col" data-repo="golemcat">
+        <a class="card h-100 site-card" href="golemcat/">
+          <div class="card-body">
+            <h2 class="card-title h5">golemcat</h2>
+            <p class="card-text">Take an adaptive Big Five personality test: after each answer it picks the most informative statement, and it ends with your profile and a PDF report.</p>
+          </div>
+          <div class="card-footer text-muted small">Shiny application</div>
+        </a>
+      </div>
+      <div class="col" data-repo="golemcrypto">
+        <a class="card h-100 site-card" href="golemcrypto/">
+          <div class="card-body">
+            <h2 class="card-title h5">golemcrypto</h2>
+            <p class="card-text">golemcrypto is an R package and Shiny application for interactive analysis of cryptocurrency markets, offering real-time price tracking, historical time series visualization, candlestick charts, and market performance analytics.</p>
+          </div>
+          <div class="card-footer text-muted small">Shiny application</div>
+        </a>
+      </div>
+      <div class="col" data-repo="golemenviro">
+        <a class="card h-100 site-card" href="golemenviro/">
+          <div class="card-body">
+            <h2 class="card-title h5">golemenviro</h2>
+            <p class="card-text">golemenviro is an R package for real-time visualization of Pimoroni Enviro sensor data, integrating Raspberry Pi, Prometheus, Shiny, and Plotly to monitor environmental conditions through interactive dashboards.</p>
+          </div>
+          <div class="card-footer text-muted small">Shiny application</div>
+        </a>
+      </div>
+      <div class="col" data-repo="golemeurostat">
+        <a class="card h-100 site-card" href="golemeurostat/">
+          <div class="card-body">
+            <h2 class="card-title h5">golemeurostat</h2>
+            <p class="card-text">A Shiny application, built as a golem package, for exploring Eurostat statistics through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter, and choropleth map views.</p>
+          </div>
+          <div class="card-footer text-muted small">Shiny application</div>
+        </a>
+      </div>
+      <div class="col" data-repo="golemirt">
+        <a class="card h-100 site-card" href="golemirt/">
+          <div class="card-body">
+            <h2 class="card-title h5">golemirt</h2>
+            <p class="card-text">Interactive Item Response Theory (IRT) visualization and exploration tool built with R, Shiny, and Plotly.</p>
+          </div>
+          <div class="card-footer text-muted small">Shiny application</div>
+        </a>
+      </div>
+      <div class="col" data-repo="golemstockindices">
+        <a class="card h-100 site-card" href="golemstockindices/">
+          <div class="card-body">
+            <h2 class="card-title h5">golemstockindices</h2>
+            <p class="card-text">golemstockindices is an R package and Shiny application for interactive analysis of global stock market indices, providing real-time market monitoring, historical time series visualization, candlestick charting, and comparative performance analytics.</p>
+          </div>
+          <div class="card-footer text-muted small">Shiny application</div>
+        </a>
+      </div>
+      <div class="col" data-repo="golemworldbank">
+        <a class="card h-100 site-card" href="golemworldbank/">
+          <div class="card-body">
+            <h2 class="card-title h5">golemworldbank</h2>
+            <p class="card-text">A Shiny application, built as a golem package, for exploring World Bank development indicators through interactive country comparison, indicator comparison, population pyramid, ranked bar chart, correlation scatter, and choropleth map views.</p>
+          </div>
+          <div class="card-footer text-muted small">Shiny application</div>
+        </a>
+      </div>
+      <div class="col" data-repo="rexplainerdashboard">
+        <a class="card h-100 site-card" href="rexplainerdashboard/">
+          <div class="card-body">
+            <h2 class="card-title h5">rexplainerdashboard</h2>
+            <p class="card-text">Turns a fitted model into an interactive Shiny dashboard that explains it: feature importances, SHAP values, performance, individual predictions and what-if analysis. An R port of the Python explainerdashboard library.</p>
+          </div>
+          <div class="card-footer text-muted small">R package</div>
+        </a>
+      </div>
+      <div class="col" data-repo="rghcard">
+        <a class="card h-100 site-card" href="rghcard/">
+          <div class="card-body">
+            <h2 class="card-title h5">rghcard</h2>
+            <p class="card-text">R package for generating GitHub profile statistics cards with repository metrics, traffic history, release downloads, and GitHub Actions analytics.</p>
+          </div>
+          <div class="card-footer text-muted small">R package</div>
+        </a>
+      </div>
+      <div class="col" data-repo="rsnp">
+        <a class="card h-100 site-card" href="rsnp/">
+          <div class="card-body">
+            <h2 class="card-title h5">rsnp</h2>
+            <p class="card-text">rsnp is an R package for creating standard normal distribution visualizations with integrated Z, T, Sten, Stanine, and Percentile scales, supporting psychometric assessment and statistical education.</p>
           </div>
           <div class="card-footer text-muted small">R package</div>
         </a>

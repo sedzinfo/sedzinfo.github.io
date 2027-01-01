@@ -77,6 +77,7 @@ def lists_pages(url):
 def drop_thin_pages(site, pages):
     """The pages of a site without the thin ones, which no search should lead to:
     - 404.html, and TODO.html, which pkgdown makes of a package's TODO.md,
+    - LICENSE-text.html, the same long license text on every site,
     - the help pages that the site's reference index does not link to. pkgdown lets only internal
       functions (@keywords internal) be missing there; the pages of functions that were renamed or
       removed, which pkgdown does not delete, are missing too,
@@ -92,7 +93,7 @@ def drop_thin_pages(site, pages):
         if not public & help_pages:
             print(f"::warning::{index} links to no help page; all of them are kept")
             public = help_pages
-    thin = (help_pages - public) | {site + "404.html", site + "TODO.html"}
+    thin = (help_pages - public) | {site + page for page in ("404.html", "TODO.html", "LICENSE-text.html")}
     return [page for page in pages if page not in thin]
 
 

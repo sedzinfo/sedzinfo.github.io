@@ -7,6 +7,23 @@
   needs 4.5:1. The Shiny apps use #b45309 (5.0:1) in light mode (`shiny/apps.css`). For the
   pkgdown sites one rule in `pkgdown/sites.css` is enough.
 
+## Search engines
+
+- **Google hardly crawls the sites**: on 2026-12-28 Search Console knew 7 addresses and had indexed
+  4, while the sitemaps list over 800. The sitemaps are right, but Google has probably not read
+  them: it can skip the sitemap of a site it wants few pages of (low crawl demand, in its help).
+  Left to do:
+  - once the cards of the package sites are live in the source of `index.html`, ask Google for the
+    home page (Search Console, URL inspection, Request indexing), then for each site it links to,
+    then for the best tutorials: about ten addresses a day;
+  - get links from other sites, as those on GitHub are `nofollow`: R-bloggers takes
+    `vignettes/feed.xml`;
+  - look at the Pages report again in February.
+- **Two addresses for each front page** (not urgent, Google joins them by itself): the home page and
+  GitHub link to `rwf/`, the menus of the sites and the sitemaps to `rwf/index.html`, and no page
+  says which one counts. On the Quarto sites `canonical-url: true` under `format: html:` names
+  `.../`; pkgdown has no such option.
+
 ## Shiny apps
 
 - **Bootstrap 3 rules of the shared files**: since 2026-12-14 the code of every app is on
