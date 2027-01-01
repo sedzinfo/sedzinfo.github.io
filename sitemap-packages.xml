@@ -3,13 +3,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sedzinfo.github.io/covid/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/covid/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/covid/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/covid/news/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/covid/reference/covid.html</loc></url>
   <url><loc>https://sedzinfo.github.io/covid/reference/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemcat/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/reference/cat_answer.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/reference/cat_item.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcat/reference/cat_results.html</loc></url>
@@ -35,7 +33,6 @@
   <url><loc>https://sedzinfo.github.io/golemcrypto/articles/market.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemcrypto/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/news/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_bollinger_bands.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown.html</loc></url>
@@ -80,7 +77,6 @@
   <url><loc>https://sedzinfo.github.io/golemenviro/articles/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemenviro/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/news/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/reference/blue_steps.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemenviro/reference/compute_comfort_summary.html</loc></url>
@@ -102,7 +98,6 @@
   <url><loc>https://sedzinfo.github.io/golemenviro/reference/who_guidelines.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemeurostat/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/check_indicators.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/compute_indicator_change.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/get_all_values.html</loc></url>
@@ -127,7 +122,6 @@
   <url><loc>https://sedzinfo.github.io/golemeurostat/reference/run_app.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemirt/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/cat_answer.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/cat_item.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemirt/reference/cat_results.html</loc></url>
@@ -210,7 +204,6 @@
   <url><loc>https://sedzinfo.github.io/golemstockindices/articles/market.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemstockindices/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/news/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_bad_rates.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_bollinger_bands.html</loc></url>
@@ -261,7 +254,6 @@
   <url><loc>https://sedzinfo.github.io/golemworldbank/articles/tables.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/golemworldbank/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/reference/compute_indicator_change.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/reference/country_code.html</loc></url>
   <url><loc>https://sedzinfo.github.io/golemworldbank/reference/format_value.html</loc></url>
@@ -285,7 +277,6 @@
   <url><loc>https://sedzinfo.github.io/rexplainerdashboard/articles/rexplainerdashboard.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rexplainerdashboard/authors.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rexplainerdashboard/index.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/rexplainerdashboard/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rexplainerdashboard/news/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rexplainerdashboard/reference/BaseExplainer.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rexplainerdashboard/reference/build_demo_explainer.html</loc></url>
@@ -407,7 +398,6 @@
   <url><loc>https://sedzinfo.github.io/rexplainerdashboard/reference/save_dashboard_html.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rexplainerdashboard/reference/titanic_cats.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rghcard/CONTRIBUTING.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/rghcard/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rghcard/articles/explore-data.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rghcard/articles/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rghcard/articles/plot-cards.html</loc></url>
@@ -430,7 +420,6 @@
   <url><loc>https://sedzinfo.github.io/rghcard/reference/rghcard_stats.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rghcard/reference/use_rghcard_action.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rghcard/reference/view_card.html</loc></url>
-  <url><loc>https://sedzinfo.github.io/rsnp/LICENSE-text.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rsnp/articles/examples.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rsnp/articles/index.html</loc></url>
   <url><loc>https://sedzinfo.github.io/rsnp/articles/vector-graphics.html</loc></url>
