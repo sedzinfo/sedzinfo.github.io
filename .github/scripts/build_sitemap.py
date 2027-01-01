@@ -164,10 +164,9 @@ def card_label(repo):
 
 
 def write_cards(repos):
-    """Write a card for each site into index.html, between the two comments on the package cards, so that
-    search engines find the sites without running the page's script. The text is the description of the
-    repository on GitHub. Forks and archived repositories get no card, nor does a repository with a card
-    written by hand elsewhere in the page (rwf, and vignettes under Tutorials)."""
+    """Write a card for each site into index.html, between the two comments on the package cards. The text is
+    the description of the repository on GitHub. Forks and archived repositories get no card, nor does a
+    repository with a card written by hand elsewhere in the page (rwf, and vignettes under Tutorials)."""
     page = Path("index.html").read_text(encoding="utf-8")
     match = re.fullmatch(r"(.*<!-- package cards:.*?-->\n)(.*?)( *<!-- end of the package cards -->.*)", page, re.S)
     if match is None:

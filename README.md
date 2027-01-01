@@ -8,7 +8,8 @@ Every day `.github/workflows/sitemap.yml` writes a card into `index.html` for ea
 that has a GitHub Pages site. Its text is the description of the repository on GitHub, and its label
 comes from the topics (`r-package`, `shiny` or `quarto`), so change a card there. To write a card by
 hand, as for rwf, put it outside the two comments around these cards: the job then writes none for
-that repository.
+that repository. To see a new site or a changed text at once, run the job from the Actions tab ("Run
+workflow").
 
 ## Files shared by the sites and the Shiny apps
 

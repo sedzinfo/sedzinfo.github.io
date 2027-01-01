@@ -78,7 +78,7 @@
     <p class="lead text-muted mb-4">R packages, applications and tutorials.</p>
     <h2 class="h4 mt-4 mb-1" id="tutorials">Tutorials</h2>
     <p class="text-muted small mb-4"><i class="bi bi-journal-code"></i> Worked examples in R, with the code on every page: the <a href="https://github.com/sedzinfo/vignettes" class="link-secondary">vignettes</a> repository, <a href="vignettes/" class="link-secondary">all sites</a>.</p>
-    <!-- data-repo: the vignettes repository has its cards here, so the script below adds no card for it -->
+    <!-- data-repo: the vignettes repository has its cards here, so the daily job writes none for it below -->
     <div class="row row-cols-1 row-cols-md-2 g-4" data-repo="vignettes">
       <div class="col">
         <a class="card h-100 site-card" href="vignettes/example/">
@@ -119,7 +119,7 @@
     </div>
 
     <h2 class="h4 mt-5 mb-4" id="packages">Packages</h2>
-    <div class="row row-cols-1 row-cols-md-2 g-4" id="cards">
+    <div class="row row-cols-1 row-cols-md-2 g-4">
       <div class="col" data-repo="rwf">
         <a class="card h-100 site-card" href="rwf/">
           <div class="card-body">
@@ -351,32 +351,5 @@
   <!-- cookie banner and Google Analytics, shared by every site under sedzinfo.github.io -->
   <script src="footer.js" defer></script>
   <script src="/consent.js" defer></script>
-  <script>
-    // Add a card for a repository published with GitHub Pages since the cards above were written (they stay if this fails)
-    // Card footer: a topic set in the repository's About box, else "R package" for R repositories, else the language
-    const kinds = { "r-package": "R package", "shiny": "Shiny application", "quarto": "Quarto website" };
-    const kindOf = r => kinds[(r.topics || []).find(t => t in kinds)] || (r.language === "R" ? "R package" : r.language || "");
-    fetch("https://api.github.com/users/sedzinfo/repos?per_page=100")
-      .then(r => r.ok ? r.json() : [])
-      .then(repos => {
-        const cards = document.getElementById("cards");
-        const shown = new Set([...document.querySelectorAll("[data-repo]")].map(el => el.dataset.repo));
-        repos
-          .filter(r => r.has_pages && !r.fork && !r.archived && r.name !== "sedzinfo.github.io" && !shown.has(r.name))
-          .sort((a, b) => a.name.localeCompare(b.name))
-          .forEach(r => {
-            const col = document.createElement("div");
-            col.className = "col";
-            col.dataset.repo = r.name;
-            col.innerHTML = '<a class="card h-100 site-card"><div class="card-body"><h2 class="card-title h5"></h2><p class="card-text"></p></div><div class="card-footer text-muted small"></div></a>';
-            col.querySelector("a").href = r.name + "/";
-            col.querySelector("h2").textContent = r.name;
-            col.querySelector("p").textContent = r.description || "";
-            col.querySelector(".card-footer").textContent = kindOf(r);
-            cards.appendChild(col);
-          });
-      })
-      .catch(() => {});
-  </script>
 </body>
 </html>

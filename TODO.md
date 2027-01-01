@@ -6,10 +6,6 @@
   Bootswatch flatly, whose links are green (#18bc9c): a contrast of 2.4:1 on white, where text
   needs 4.5:1. The Shiny apps use #b45309 (5.0:1) in light mode (`shiny/apps.css`). For the
   pkgdown sites one rule in `pkgdown/sites.css` is enough.
-- **Script of the package cards**: the daily job writes these cards, so the script at the end of
-  `index.html` only shows a new site until the job's next run, a day at most. It asks GitHub's API
-  at every visit and repeats the labels of `.github/scripts/build_sitemap.py` (`kinds` here, `LABELS`
-  there: change both). Remove it?
 
 ## Search engines
 
