@@ -1,7 +1,8 @@
 # Rebuilds sitemap.xml, the index of the sitemaps of every GitHub Pages site under
-# https://sedzinfo.github.io/, with sitemap-home.xml and sitemap-packages.xml (see
-# .github/scripts/build_sitemap.py), and commits them when they change. Search Console needs only
-# /sitemap.xml: a new site appears in it within a day of its first deploy, with no change here.
+# https://sedzinfo.github.io/, with sitemap-home.xml and sitemap-packages.xml, and the package cards
+# of index.html (see .github/scripts/build_sitemap.py), and commits them when they change. Search
+# Console needs only /sitemap.xml: a new site appears in it, and on the home page, within a day of
+# its first deploy, with no change here.
 # Then .github/scripts/indexnow.py tells Bing and the other IndexNow search engines which pages
 # changed since its last run, and records them in .github/indexnow.json.
 # From the Actions tab, "Run workflow" rebuilds it at once.
@@ -32,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Build the sitemap index
+      - name: Build the sitemaps and the package cards
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/build_sitemap.py
@@ -51,12 +52,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap*.xml
+          git add index.html sitemap*.xml
           if [ -f .github/indexnow.json ]; then git add .github/indexnow.json; fi
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Update sitemap index and IndexNow record"
+          git commit -m "Update sitemaps, package cards and IndexNow record"
           git pull --rebase
           git push

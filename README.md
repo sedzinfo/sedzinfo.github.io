@@ -2,6 +2,14 @@
 
 Home page for the sites published from the [sedzinfo](https://github.com/sedzinfo) repositories with GitHub Pages: https://sedzinfo.github.io/
 
+## Package cards
+
+Every day `.github/workflows/sitemap.yml` writes a card into `index.html` for each public repository
+that has a GitHub Pages site. Its text is the description of the repository on GitHub, and its label
+comes from the topics (`r-package`, `shiny` or `quarto`), so change a card there. To write a card by
+hand, as for rwf, put it outside the two comments around these cards: the job then writes none for
+that repository.
+
 ## Files shared by the sites and the Shiny apps
 
 Each file below is kept here only, and loaded by its full address (`https://sedzinfo.github.io/...`),

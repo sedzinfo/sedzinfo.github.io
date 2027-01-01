@@ -1,4 +1,5 @@
-"""Rebuild sitemap.xml, the index of the sitemaps of every GitHub Pages site under https://<owner>.github.io/.
+"""Rebuild sitemap.xml, the index of the sitemaps of every GitHub Pages site under https://<owner>.github.io/,
+and the package cards of the home page.
 
 Run by .github/workflows/sitemap.yml every day and on demand. It
 - lists the owner's public repositories that publish a GitHub Pages site (GitHub API),
@@ -9,7 +10,8 @@ Run by .github/workflows/sitemap.yml every day and on demand. It
   puts in their own sitemaps (see drop_thin_pages),
 - writes sitemap-home.xml: the home page, plus the landing page of every site with no sitemap at its
   root, since no other sitemap lists those pages,
-- writes sitemap.xml, the index of these two files and of the sitemaps of the other sites.
+- writes sitemap.xml, the index of these two files and of the sitemaps of the other sites,
+- writes the package cards into index.html (see write_cards).
 A file is rewritten only when its content changes. If a site cannot be reached (an error other than
 404), nothing is written, so a short outage does not drop a site from the index.
 
@@ -33,6 +35,19 @@ NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 HEADER = "<!-- Written by .github/scripts/build_sitemap.py (workflow: .github/workflows/sitemap.yml). Do not edit by hand. -->\n"
 # how pkgdown writes the desc that _pkgdown.yml gives to a group of internal functions
 INTERNAL = '<div class="section-desc"><p>Internal functions'
+# the label of a package card, by topic of the repository
+LABELS = {"r-package": "R package", "shiny": "Shiny application", "quarto": "Quarto website"}
+CARD = """\
+      <div class="col" data-repo="{name}">
+        <a class="card h-100 site-card" href="{name}/">
+          <div class="card-body">
+            <h2 class="card-title h5">{name}</h2>
+            <p class="card-text">{text}</p>
+          </div>
+          <div class="card-footer text-muted small">{label}</div>
+        </a>
+      </div>
+"""
 
 
 def fetch(url, api=False):
@@ -98,13 +113,13 @@ def drop_thin_pages(site, pages):
 
 
 def pages_repos():
-    """Names of the owner's public repositories that publish a GitHub Pages site, except the user site."""
-    names, page = [], 1
+    """The owner's public repositories that publish a GitHub Pages site, by name, except the user site."""
+    sites, page = [], 1
     while True:
         repos = json.loads(fetch(f"https://api.github.com/users/{OWNER}/repos?type=owner&per_page=100&page={page}", api=True))
         if not repos:
-            return sorted(names, key=str.lower)
-        names += [r["name"] for r in repos if r.get("has_pages") and r["name"].lower() != f"{OWNER.lower()}.github.io"]
+            return sorted(sites, key=lambda r: r["name"].lower())
+        sites += [r for r in repos if r.get("has_pages") and r["name"].lower() != f"{OWNER.lower()}.github.io"]
         page += 1
 
 
@@ -139,9 +154,37 @@ def write_urlset(path, pages):
           + "</urlset>\n")
 
 
+def card_label(repo):
+    """The label of a repository's card: that of its first topic in LABELS, else "R package" for an R
+    repository, else its language."""
+    for topic in repo["topics"]:
+        if topic in LABELS:
+            return LABELS[topic]
+    return "R package" if repo["language"] == "R" else repo["language"] or ""
+
+
+def write_cards(repos):
+    """Write a card for each site into index.html, between the two comments on the package cards, so that
+    search engines find the sites without running the page's script. The text is the description of the
+    repository on GitHub. Forks and archived repositories get no card, nor does a repository with a card
+    written by hand elsewhere in the page (rwf, and vignettes under Tutorials)."""
+    page = Path("index.html").read_text(encoding="utf-8")
+    match = re.fullmatch(r"(.*<!-- package cards:.*?-->\n)(.*?)( *<!-- end of the package cards -->.*)", page, re.S)
+    if match is None:
+        sys.exit("::error::index.html has no comments around its package cards; the cards were not changed")
+    before, _, after = match.groups()
+    by_hand = re.findall(r'data-repo="([^"]+)"', before + after)
+    cards = [CARD.format(name=r["name"], text=escape(r["description"] or ""), label=escape(card_label(r)))
+             for r in repos if not (r["fork"] or r["archived"] or r["name"] in by_hand)]
+    write("index.html", before + "".join(cards) + after)
+
+
+repos = pages_repos()
+if not repos:
+    sys.exit("::error::GitHub listed no repository with a site; nothing was changed")
 sitemaps, home, packages = [], [BASE], []
-for repo in pages_repos():
-    site = f"{BASE}{repo}/"
+for repo in repos:
+    site = f"{BASE}{repo['name']}/"
     pages = lists_pages(site + "sitemap.xml")
     if pages:
         kept = drop_thin_pages(site, pages)
@@ -170,3 +213,4 @@ write("sitemap.xml",
                 for u in [BASE + "sitemap-home.xml", BASE + "sitemap-packages.xml"] + sitemaps)
       + "</sitemapindex>\n")
 print(f"{len(packages)} pages of package sites; {len(sitemaps)} other sitemaps; home pages: {', '.join(home)}")
+write_cards(repos)

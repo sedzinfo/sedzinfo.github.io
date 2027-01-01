@@ -119,8 +119,6 @@
     </div>
 
     <h2 class="h4 mt-5 mb-4" id="packages">Packages</h2>
-    <!-- every package site has its card here, so that search engines find the site without running the script at
-         the end of this page. That script adds a card for a site that has none here: then add one here too -->
     <div class="row row-cols-1 row-cols-md-2 g-4" id="cards">
       <div class="col" data-repo="rwf">
         <a class="card h-100 site-card" href="rwf/">
@@ -131,6 +129,9 @@
           <div class="card-footer text-muted small">R package</div>
         </a>
       </div>
+      <!-- package cards: .github/scripts/build_sitemap.py writes the cards from here to the next comment every day,
+           from the description and the topics of each repository on GitHub. Change them there, not here. Cards
+           outside these two comments, like rwf's, are written by hand -->
       <div class="col" data-repo="covid">
         <a class="card h-100 site-card" href="covid/">
           <div class="card-body">
@@ -230,6 +231,7 @@
           <div class="card-footer text-muted small">R package</div>
         </a>
       </div>
+      <!-- end of the package cards -->
      </div>
 
     <h2 class="h4 mt-5 mb-1" id="apps">Apps</h2>
@@ -350,7 +352,7 @@
   <script src="footer.js" defer></script>
   <script src="/consent.js" defer></script>
   <script>
-    // Add a card for any other repository published with GitHub Pages (the cards above stay if this fails)
+    // Add a card for a repository published with GitHub Pages since the cards above were written (they stay if this fails)
     // Card footer: a topic set in the repository's About box, else "R package" for R repositories, else the language
     const kinds = { "r-package": "R package", "shiny": "Shiny application", "quarto": "Quarto website" };
     const kindOf = r => kinds[(r.topics || []).find(t => t in kinds)] || (r.language === "R" ? "R package" : r.language || "");

@@ -6,6 +6,10 @@
   Bootswatch flatly, whose links are green (#18bc9c): a contrast of 2.4:1 on white, where text
   needs 4.5:1. The Shiny apps use #b45309 (5.0:1) in light mode (`shiny/apps.css`). For the
   pkgdown sites one rule in `pkgdown/sites.css` is enough.
+- **Script of the package cards**: the daily job writes these cards, so the script at the end of
+  `index.html` only shows a new site until the job's next run, a day at most. It asks GitHub's API
+  at every visit and repeats the labels of `.github/scripts/build_sitemap.py` (`kinds` here, `LABELS`
+  there: change both). Remove it?
 
 ## Search engines
 
@@ -13,9 +17,8 @@
   4, while the sitemaps list over 800. The sitemaps are right, but Google has probably not read
   them: it can skip the sitemap of a site it wants few pages of (low crawl demand, in its help).
   Left to do:
-  - once the cards of the package sites are live in the source of `index.html`, ask Google for the
-    home page (Search Console, URL inspection, Request indexing), then for each site it links to,
-    then for the best tutorials: about ten addresses a day;
+  - ask Google for the home page (Search Console, URL inspection, Request indexing), then for each
+    site it links to, then for the best tutorials: about ten addresses a day;
   - get links from other sites, as those on GitHub are `nofollow`: R-bloggers takes
     `vignettes/feed.xml`;
   - look at the Pages report again in February.
